@@ -1,0 +1,5126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Essay Explorer — Kevin B. Lee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-mid: #111116;
+            --bg-card: #18181f;
+            --bg-hover: #222230;
+            --text: #f5f5f7;
+            --text-dim: #888899;
+            --text-muted: #555566;
+            --green: #00ff88;
+            --green-dim: #00cc6a;
+            --green-glow: rgba(0, 255, 136, 0.12);
+            --green-subtle: rgba(0, 255, 136, 0.06);
+            --border: #2a2a35;
+            --border-light: #3a3a45;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle ambient background */
+        .ambient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at 30% 0%, var(--green-subtle) 0%, transparent 60%);
+            opacity: 0.8;
+        }
+
+        /* Header - Minimal & Elegant */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .logo strong {
+            font-weight: 600;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-dim);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--green);
+        }
+
+        .search-minimal {
+            position: relative;
+        }
+
+        .search-input {
+            width: 200px;
+            padding: 0.6rem 1rem;
+            padding-left: 2.2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--green);
+            width: 260px;
+            background: var(--bg-card);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .hero-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text h1 em {
+            font-style: italic;
+            color: var(--green);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-dim);
+            font-weight: 300;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .discover-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            background: transparent;
+            border: 1px solid var(--green);
+            border-radius: 4px;
+            color: var(--green);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .discover-btn:hover {
+            background: var(--green);
+            color: var(--bg-dark);
+        }
+
+        .discover-btn .arrow {
+            transition: transform 0.3s;
+        }
+
+        .discover-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .stats-minimal {
+            display: flex;
+            gap: 2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .stat span {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Timeline - Horizontal & Minimal */
+        .timeline-section {
+            background: var(--bg-mid);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 65px;
+            z-index: 900;
+        }
+
+        .timeline-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .timeline-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .timeline-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .timeline-track {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            flex: 1;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0.5rem 0;
+        }
+
+        .timeline-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .year-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+        }
+
+        .year-item:hover {
+            color: var(--text);
+        }
+
+        .year-item.active {
+            color: var(--green);
+            border-bottom-color: var(--green);
+        }
+
+        .year-item .count {
+            font-size: 0.65rem;
+            opacity: 0.5;
+            margin-left: 0.3rem;
+        }
+
+        .year-item.active .count {
+            opacity: 1;
+        }
+
+        .timeline-clear {
+            padding: 0.4rem 0.8rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .timeline-clear:hover {
+            border-color: var(--text-dim);
+            color: var(--text);
+        }
+
+        /* Topics Row */
+        .topics-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .topics-track {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0.3rem 0;
+        }
+
+        .topics-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .topic-item {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--bg-dark);
+            border: 1px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .topic-item:hover {
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .topic-item.active {
+            color: var(--green);
+            border-color: var(--green);
+            background: var(--green-glow);
+        }
+
+        .topic-item .num {
+            margin-left: 0.4rem;
+            opacity: 0.5;
+            font-size: 0.65rem;
+        }
+
+        .topic-item.active .num {
+            opacity: 0.8;
+        }
+
+        .topics-more {
+            padding: 0.4rem 0.8rem;
+            background: transparent;
+            border: 1px dashed var(--border);
+            border-radius: 20px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .topics-more:hover {
+            border-color: var(--green);
+            color: var(--green);
+            border-style: solid;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Active Filters */
+        .filters-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filters-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            background: var(--green-glow);
+            border: 1px solid var(--green-dim);
+            border-radius: 3px;
+            font-size: 0.8rem;
+            color: var(--green);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-tag:hover {
+            background: var(--green);
+            color: var(--bg-dark);
+        }
+
+        .filter-tag .x {
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+
+        .clear-filters {
+            margin-left: auto;
+            padding: 0.4rem 0.8rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .clear-filters:hover {
+            color: var(--text);
+        }
+
+        /* Videos Grid */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--green-dim);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--green-subtle);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: var(--bg-dark);
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s, opacity 0.3s;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.04);
+            opacity: 0.3;
+        }
+
+        .video-thumbnail iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .video-card:hover .video-thumbnail iframe {
+            opacity: 1;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.2);
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .video-card:hover .video-overlay {
+            opacity: 0;
+        }
+
+        .play-icon {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .play-icon::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 14px solid var(--text);
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            margin-left: 4px;
+        }
+
+        .video-year {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.3rem 0.6rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 0.05em;
+        }
+
+        .watched-mark {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 22px;
+            height: 22px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s;
+        }
+
+        .watched-mark::after {
+            content: '✓';
+            font-size: 0.7rem;
+            color: var(--bg-dark);
+        }
+
+        .video-card.watched .watched-mark {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .video-info {
+            padding: 1.25rem;
+        }
+
+        .video-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 0.6rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-meta {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 0.8rem;
+        }
+
+        .video-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .topic-tag {
+            padding: 0.2rem 0.5rem;
+            background: var(--bg-dark);
+            border-radius: 3px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .topic-tag:hover {
+            background: var(--green-glow);
+            color: var(--green);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .empty-state h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-dim);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-inner {
+            width: 90%;
+            max-width: 900px;
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal.active .modal-inner {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        .modal-video {
+            aspect-ratio: 16/9;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-video iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-meta {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-btn {
+            padding: 0.7rem 1.2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .modal-btn.primary {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--bg-dark);
+        }
+
+        .modal-btn.primary:hover {
+            background: var(--green-dim);
+        }
+
+        /* Topic Sidebar */
+        .sidebar {
+            position: fixed;
+            right: -340px;
+            top: 0;
+            width: 340px;
+            height: 100%;
+            background: var(--bg-mid);
+            border-left: 1px solid var(--border);
+            z-index: 1500;
+            transition: right 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-close {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .sidebar-content {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .topic-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topic-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .topic-btn:hover {
+            border-color: var(--green-dim);
+            color: var(--text);
+        }
+
+        .topic-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--bg-dark);
+        }
+
+        .topic-btn .num {
+            margin-left: 0.3rem;
+            opacity: 0.5;
+        }
+
+        /* Floating Action */
+        .fab {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.1rem;
+            cursor: pointer;
+            z-index: 1400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .fab:hover {
+            border-color: var(--green);
+            color: var(--green);
+            transform: scale(1.05);
+        }
+
+        /* Progress Bar - Bottom */
+        .progress-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--bg-card);
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--green);
+            transition: width 0.5s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .header-nav {
+                gap: 1.5rem;
+            }
+
+            .nav-link {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .search-input {
+                width: 150px;
+            }
+
+            .search-input:focus {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo"><strong>Kevin B. Lee</strong></a>
+            <nav class="header-nav">
+                <a href="#" class="nav-link">Video Essays</a>
+                <a href="#" class="nav-link">About</a>
+                <div class="search-minimal">
+                    <span class="search-icon">○</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search...">
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Exploring Cinema<br>Through <em>Video Essays</em></h1>
+                <p class="hero-subtitle">A collection of critical video essays spanning nearly two decades of film analysis and visual storytelling.</p>
+            </div>
+            <div class="hero-actions">
+                <button class="discover-btn" id="discoverBtn">
+                    <span>Discover Random</span>
+                    <span class="arrow">→</span>
+                </button>
+                <div class="stats-minimal">
+                    <div class="stat"><span id="totalCount">0</span> essays</div>
+                    <div class="stat"><span id="watchedCount">0</span> watched</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <div class="timeline-section">
+        <div class="timeline-container">
+            <!-- Years Row -->
+            <div class="timeline-wrapper">
+                <span class="timeline-label">Year</span>
+                <div class="timeline-track" id="timelineTrack"></div>
+                <button class="timeline-clear" id="clearYear">All</button>
+            </div>
+            <!-- Topics Row -->
+            <div class="topics-row">
+                <span class="timeline-label">Topics</span>
+                <div class="topics-track" id="topicsTrack"></div>
+                <button class="topics-more" id="showAllTopics">All topics</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="main">
+        <!-- Filters Bar -->
+        <div class="filters-bar" id="filtersBar" style="display: none;">
+            <span class="filters-label">Filtering by</span>
+            <div id="filterTags"></div>
+            <button class="clear-filters" id="clearAll">Clear all</button>
+        </div>
+
+        <!-- Videos -->
+        <div class="videos-grid" id="videosGrid"></div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-inner">
+            <div class="modal-video" id="modalVideo"></div>
+            <div class="modal-info">
+                <div class="modal-text">
+                    <h2 id="modalTitle"></h2>
+                    <p class="modal-meta"><span id="modalYear"></span> · <span id="modalOutlet"></span></p>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn" id="nextRandom">Next Random →</button>
+                    <button class="modal-btn primary" id="markWatched">Mark Watched</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">Topics</span>
+            <button class="sidebar-close" id="closeSidebar">✕</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="topic-list" id="topicList"></div>
+        </div>
+    </div>
+
+    <button class="fab" id="toggleSidebar" title="Browse Topics">☰</button>
+
+    <!-- Progress -->
+    <div class="progress-footer">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+
+    <script>
+        // DATA_PLACEHOLDER
+        const ESSAYS = [
+        {
+                "id": "1",
+                "title": "While the City Sleeps",
+                "date": "4/25/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197704817",
+                "methods": "Shooting Down Pictures",
+                "topics": "1950s Cinema/\nAuteurs\nCrime"
+        },
+        {
+                "id": "2",
+                "title": "Peter Ibbetson",
+                "date": "4/27/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "23921367",
+                "methods": "Shooting Down Pictures",
+                "topics": "1930 Cinema/\nAmerican Cinema/ Hollywood"
+        },
+        {
+                "id": "3",
+                "title": "La Haine (dir. Matthieu Kassovitz)",
+                "date": "5/8/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "23921405",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "Documentary/French Cinema/ International Film/ European Cinema"
+        },
+        {
+                "id": "4",
+                "title": "Louisiana Story (dir. Robert Flaherty)",
+                "date": "5/16/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "23921389",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "Independent Filmmaking\nDocumentary/Action Filmmaking/ 1940s Cinema/ Cinematography/\nAmerican Cinema"
+        },
+        {
+                "id": "5",
+                "title": "Pat Garrett and Billy the Kid (dir. Sam Peckinpah)",
+                "date": "5/22/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197707534",
+                "methods": "Shooting Down Pictures",
+                "topics": "Music/Western/1970s Cinema/Auteurs/Banner\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "6",
+                "title": "Sugar Cane Alley",
+                "date": "5/29/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197708438",
+                "methods": "Personal video essay",
+                "topics": "International Film/1980s Cinema"
+        },
+        {
+                "id": "7",
+                "title": "America America",
+                "date": "6/17/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197709851",
+                "methods": "Personal video essay/Shooting Down Pictures",
+                "topics": "Auteurs/1960s Cinema/\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "8",
+                "title": "Inferno (1980, Dario Argento)",
+                "date": "6/18/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197710305",
+                "methods": "Shooting Down Pictures",
+                "topics": "International Film/Mystery/Italian Cinema/Cinematography/1980s Cinema/Horror"
+        },
+        {
+                "id": "9",
+                "title": "The Saragossa Manuscript",
+                "date": "7/19/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197710783",
+                "methods": "Shooting Down Pictures",
+                "topics": "Narrative and Story/ International Film/1960s Cinema"
+        },
+        {
+                "id": "10",
+                "title": "The Heiress",
+                "date": "7/23/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197711027",
+                "methods": "Personal video essay/Shooting Down Pictures",
+                "topics": "Auteurs/ 1940s Cinema/Hollywood"
+        },
+        {
+                "id": "11",
+                "title": "Shooting Down Pictures #932: ... And God Created Woman",
+                "date": "8/10/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "130813015",
+                "methods": "Shooting Down Pictures",
+                "topics": "Gender and Sexuality/1950s Cinema\n/French Cinema/ International Film/European Cinema"
+        },
+        {
+                "id": "12",
+                "title": "Shooting Down Pictures #933: Evil Dead 2",
+                "date": "9/3/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "112134940",
+                "methods": "",
+                "topics": "Comedy/ Special Effects/Low Budget/\nAmerican Cinema/Hollywood/Horror"
+        },
+        {
+                "id": "13",
+                "title": "Shooting Down Pictures #934: Unfaithfully Yours",
+                "date": "9/6/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197818360",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "1940s Cinema/ Comedy\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "14",
+                "title": "Shooting Down Pictures #938: Dames",
+                "date": "11/30/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197818927",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "Gender and Sexuality/Auteurs/Musicals/1930 Cinema/ Special Effects/\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "15",
+                "title": "Shooting Down Pictures #936: The Vanishing Compared to Zodiac",
+                "date": "12/3/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197819095",
+                "methods": "Personal video essay",
+                "topics": "International Film/2000's Cinema/1990s Cinema/Mystery/Crime/\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "16",
+                "title": "Shooting Down Pictures #937: Il Posto - Intro",
+                "date": "12/8/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197819509",
+                "methods": "Shooting Down Pictures",
+                "topics": "International Film/European Cinema/Neo-Realism/Italian Cinema/960s Cinema/ Comedy"
+        },
+        {
+                "id": "17",
+                "title": "Shooting Down Pictures #937: Il Posto - Sequence Analyses",
+                "date": "12/8/2007",
+                "year": "2007",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197819728",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "International Film/\nEuropean Cinema/Neo-Realism/Italian Cinema/960s Cinema/Comedy"
+        },
+        {
+                "id": "18",
+                "title": "Shooting Down Pictures #902 (43): Hour of the Star",
+                "date": "1/14/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197820258",
+                "methods": "Best of Kevin B. Lee/Personal video essay/ Shooting Down Pictures",
+                "topics": "Women Filmmakers/South American Cinema\n1980s Cinema/Low Budget"
+        },
+        {
+                "id": "19",
+                "title": "Shooting Down Pictures #903 (44): Burnt by the Sun",
+                "date": "2/3/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197867654",
+                "methods": "Scene Analysis",
+                "topics": "International Film/Russian and Soviet Cinema/1990s Cinema/European Cinema"
+        },
+        {
+                "id": "20",
+                "title": "Shooting Down Pictures #905 (46): Tobacco Road",
+                "date": "2/14/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197870787",
+                "methods": "Shooting Down Pictures",
+                "topics": "Auteurs/1940s Cinema/Comedy/\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "21",
+                "title": "Shooting Down Pictures #906 (47): The Woman in the Window",
+                "date": "2/16/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197870863",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "Auteurs/Crime/1940s Cinema/Hollywood"
+        },
+        {
+                "id": "22",
+                "title": "Shooting Down Pictures #908: Duel (Steven Spielberg)",
+                "date": "3/22/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197871016",
+                "methods": "Shooting Down Pictures",
+                "topics": "1970s Cinema/Auteurs/Hollywood"
+        },
+        {
+                "id": "23",
+                "title": "Shooting Down Pictures: La femme infidele and Le boucher",
+                "date": "3/27/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197873410",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "International Film/"
+        },
+        {
+                "id": "24",
+                "title": "Two films by Claude Chabrol - analysis by Dan Sallitt",
+                "date": "3/27/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197873470",
+                "methods": "Shooting Down Pictures",
+                "topics": "/French Cinema/Auteurs/ International Film/European Cinema/1960s Cinema"
+        },
+        {
+                "id": "25",
+                "title": "Le femme infidele and Le boucher - sequence analyses",
+                "date": "3/27/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197873526",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "/French Cinema/Auteurs/ International Film/European Cinema"
+        },
+        {
+                "id": "26",
+                "title": "They Died with Their Boots On w/ Matt Zoller Seitz",
+                "date": "3/30/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197873664",
+                "methods": "Shooting Down Pictures",
+                "topics": "Western/Action Filmmaking/Auteurs/1940s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "27",
+                "title": "They Died with Their Boots On: w/ Matt Zoller Seitz pt. 2",
+                "date": "3/30/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "197873602",
+                "methods": "Shooting Down Pictures",
+                "topics": "Western/Auteurs/1940s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "28",
+                "title": "Seventh Heaven featuring Paolo Cherchi Usai",
+                "date": "4/11/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198033920",
+                "methods": "Shooting Down Pictures",
+                "topics": "Auteurs/American Cinema"
+        },
+        {
+                "id": "29",
+                "title": "Shooting Down Pictures: O Lucky Man!",
+                "date": "4/26/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "950918",
+                "methods": "Shooting Down Pictures",
+                "topics": ""
+        },
+        {
+                "id": "30",
+                "title": "Shooting Down Pictures: The Outlaw Josey Wales",
+                "date": "5/15/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "112136296",
+                "methods": "Shooting Down Pictures",
+                "topics": "Western"
+        },
+        {
+                "id": "31",
+                "title": "Shooting Down Pictures #915 (56): El Topo",
+                "date": "5/26/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "1069157",
+                "methods": "Shooting Down Pictures",
+                "topics": ""
+        },
+        {
+                "id": "32",
+                "title": "Shooting Down Pictures #916 (57): Light Sleeper",
+                "date": "5/29/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198042462",
+                "methods": "",
+                "topics": "Auteurs/ 1990s Cinema/ Cinematography/American Cinema/Hollywood"
+        },
+        {
+                "id": "33",
+                "title": "Shooting Down Pictures #917 (58): The Go-Between",
+                "date": "6/10/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198039485",
+                "methods": "Shooting Down Pictures",
+                "topics": "1970s Cinema/Auteurs/ International Film/ European Cinema"
+        },
+        {
+                "id": "34",
+                "title": "Shooting Down Pictures #918 (59): Night of the Demon",
+                "date": "6/16/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "1168017",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "35",
+                "title": "Shooting Down Pictures #919 (60): Two English Girls",
+                "date": "6/24/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "1208435",
+                "methods": "Scene Analysis",
+                "topics": ""
+        },
+        {
+                "id": "36",
+                "title": "The Threepenny Opera - Shooting Down Pictures",
+                "date": "7/22/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198041316",
+                "methods": "Scene Analysis",
+                "topics": "Auteurs/ International Film/Musicals/1930 Cinema/European Cinema"
+        },
+        {
+                "id": "37",
+                "title": "The Wire and the Art of the Credit Sequence: Season 1",
+                "date": "7/28/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "201274517",
+                "methods": "Scene Analysis",
+                "topics": "2000's Cinema/American Cinema"
+        },
+        {
+                "id": "38",
+                "title": "The Wire and the Art of the Credit Sequence: Season 2",
+                "date": "7/28/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "201271250",
+                "methods": "Scene Analysis",
+                "topics": "Crime/American Cinema"
+        },
+        {
+                "id": "39",
+                "title": "The Wire and the Art of the Credit Sequence: Season 3",
+                "date": "7/29/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "201275389",
+                "methods": "Scene Analysis",
+                "topics": "Crime/American Cinema"
+        },
+        {
+                "id": "40",
+                "title": "The Wire and the Art of the Credit Sequence: Season 4",
+                "date": "7/29/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "201273686",
+                "methods": "Scene Analysis",
+                "topics": "2000's Cinema/Crime/American Cinema"
+        },
+        {
+                "id": "41",
+                "title": "The Wire and the Art of the Credit Sequence: Season 5",
+                "date": "7/30/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "201272451",
+                "methods": "",
+                "topics": "2000's Cinema/Crime"
+        },
+        {
+                "id": "42",
+                "title": "The Draughtsman's Contract - video essay w/ Karina Longworth",
+                "date": "8/2/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "201149225",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "43",
+                "title": "Grey Gardens video essay",
+                "date": "8/20/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "1461782",
+                "methods": "",
+                "topics": "1970s Cinema/American Cinema"
+        },
+        {
+                "id": "44",
+                "title": "Un Coeur en Hiver / A Heart in Winter - with Mike D'Angelo",
+                "date": "8/28/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198044799",
+                "methods": "",
+                "topics": "/French Cinema/ International Film/990s Cinema"
+        },
+        {
+                "id": "45",
+                "title": "El Cid - Shooting Down Pictures video essay w/ Mike D'Angelo",
+                "date": "9/2/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198046863",
+                "methods": "",
+                "topics": "Auteurs/American Cinema/Hollywood"
+        },
+        {
+                "id": "46",
+                "title": "Days and Nights in the Forest - Memory Game with insights",
+                "date": "9/21/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198041140",
+                "methods": "Scene Analysis",
+                "topics": "1970s Cinema/Auteurs/ International Film"
+        },
+        {
+                "id": "47",
+                "title": "Days and Nights in the Forest - introduction",
+                "date": "10/8/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198045910",
+                "methods": "",
+                "topics": "1970s Cinema/Auteurs/ International Film"
+        },
+        {
+                "id": "48",
+                "title": "Follow the Leader: Born on the Fourth of July",
+                "date": "10/14/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "198449570",
+                "methods": "",
+                "topics": "Auteurs/1960s Cinema/1980s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "49",
+                "title": "Follow the Leader: JFK",
+                "date": "10/15/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "198449070",
+                "methods": "",
+                "topics": "1990s Cinema/American Cinema"
+        },
+        {
+                "id": "50",
+                "title": "Follow the Leader: Nixon",
+                "date": "10/16/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "198448664",
+                "methods": "",
+                "topics": "1990s Cinema/American Cinema"
+        },
+        {
+                "id": "51",
+                "title": "Follow the Leader: Alexander",
+                "date": "10/17/2008",
+                "year": "2008",
+                "outlet": "Museum of the Moving Image",
+                "vimeoId": "198448200",
+                "methods": "",
+                "topics": "History Films/Museum of the Moving Image"
+        },
+        {
+                "id": "52",
+                "title": "Jonathan Rosenbaum on The Sun Shines Bright and Gertrud",
+                "date": "11/14/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198040723",
+                "methods": "Shooting Down Pictures",
+                "topics": "Jonathan Rosenbaum\nAuteurs/ International Film/European Cinema/1960s Cinema/Low Budget/Hollywood"
+        },
+        {
+                "id": "53",
+                "title": "Nicole Brenez on By the Bluest of Seas",
+                "date": "11/19/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198039988",
+                "methods": "Shooting Down Pictures",
+                "topics": "Auteurs/ International Film/Russian and Soviet Cinema/Musicals/1930 Cinema/European Cinema/Low Budget"
+        },
+        {
+                "id": "54",
+                "title": "Straub/Huillet's Not Reconciled - video essay with Richard Brody of the New Yorker",
+                "date": "11/21/2008",
+                "year": "2008",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198040451",
+                "methods": "Shooting Down Pictures",
+                "topics": "Women Filmmakers/German Cinema\n/Auteurs/ International Film/2000's Cinema/1960s Cinema"
+        },
+        {
+                "id": "55",
+                "title": "Eastwood Critics Roundtable Pt 1: Changeling",
+                "date": "1/3/2009",
+                "year": "2009",
+                "outlet": "Film Society of Lincoln Center",
+                "vimeoId": "198451292",
+                "methods": "",
+                "topics": "Auteurs/American Cinema/Hollywood"
+        },
+        {
+                "id": "56",
+                "title": "Eastwood Critics Roundtable Pt 2: Gran Torino",
+                "date": "1/3/2009",
+                "year": "2009",
+                "outlet": "Film Society of Lincoln Center",
+                "vimeoId": "198450859",
+                "methods": "",
+                "topics": "2000's Cinema/American Cinema"
+        },
+        {
+                "id": "57",
+                "title": "Eastwood Critics Roundtable Pt 3: The Eastwood Look",
+                "date": "1/3/2009",
+                "year": "2009",
+                "outlet": "Film Society of Lincoln Center",
+                "vimeoId": "198451720",
+                "methods": "",
+                "topics": "1970s Cinema/Auteurs/2000's Cinema/1990s Cinema / Cinematography/1980s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "58",
+                "title": "The World According to Garp feat. Christianne Benedict",
+                "date": "1/5/2009",
+                "year": "2009",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198450161",
+                "methods": "Shooting Down Pictures",
+                "topics": "Gender and Sexuality/1980s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "59",
+                "title": "Michel Ciment - Positif on American Cinema",
+                "date": "2/1/2009",
+                "year": "2009",
+                "outlet": "Film Society of Lincoln Center",
+                "vimeoId": "198450304",
+                "methods": "",
+                "topics": "American Cinema/Hollywood"
+        },
+        {
+                "id": "60",
+                "title": "Kristin Thompson on La roue",
+                "date": "2/18/2009",
+                "year": "2009",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198450716",
+                "methods": "Shooting Down Pictures",
+                "topics": "Silent Film/1920s Cinema//French Cinema/Auteurs/ International Film/European Cinema"
+        },
+        {
+                "id": "61",
+                "title": "Kristin Thompson on Variety",
+                "date": "2/18/2009",
+                "year": "2009",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198450549",
+                "methods": "Shooting Down Pictures",
+                "topics": "German Cinema/Silent Film/1920s Cinema/European Cinema"
+        },
+        {
+                "id": "62",
+                "title": "Susan Sontag on Hitler",
+                "date": "3/17/2009",
+                "year": "2009",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198454136",
+                "methods": "Shooting Down Pictures",
+                "topics": "German Cinema/1970s Cinema/ International Film//European Cinema/1960s Cinema"
+        },
+        {
+                "id": "63",
+                "title": "Broken Flowers with Jessica Winter",
+                "date": "4/30/2009",
+                "year": "2009",
+                "outlet": "Focus Features Reframe",
+                "vimeoId": "198453583",
+                "methods": "",
+                "topics": "2000's Cinema/Comedy/Low Budget/American Cinema/Hollywood"
+        },
+        {
+                "id": "64",
+                "title": "Johnny Got His Gun and Metallica's One",
+                "date": "4/28/2009",
+                "year": "2009",
+                "outlet": "GreenCine",
+                "vimeoId": "198455577",
+                "methods": "",
+                "topics": "Music/1970s Cinema/American Cinema"
+        },
+        {
+                "id": "66",
+                "title": "The Saga of Gosta Berling",
+                "date": "6/13/2009",
+                "year": "2009",
+                "outlet": "Shooting Down Pictures",
+                "vimeoId": "198456157",
+                "methods": "Shooting Down Pictures",
+                "topics": "Silent Film/1920s Cinema/ International Film/European Cinema"
+        },
+        {
+                "id": "68",
+                "title": "The Lusty Men",
+                "date": "8/6/2009",
+                "year": "2009",
+                "outlet": "The Auteurs",
+                "vimeoId": "123939357",
+                "methods": "Shooting Down Pictures",
+                "topics": ""
+        },
+        {
+                "id": "69",
+                "title": "Lucifer Rising",
+                "date": "8/18/2009",
+                "year": "2009",
+                "outlet": "Moving Image Source",
+                "vimeoId": "198454605",
+                "methods": "",
+                "topics": "1950s Cinema\nWestern/Action Filmmaking"
+        },
+        {
+                "id": "70",
+                "title": "L'Intrus",
+                "date": "8/17/2009",
+                "year": "2009",
+                "outlet": "Reverse Shot",
+                "vimeoId": "198456513",
+                "methods": "",
+                "topics": "Music/Museum of the Moving Image//French Cinema/2000's Cinema/Auteurs/ International Film/European Cinema/American Cinema"
+        },
+        {
+                "id": "71",
+                "title": "A Revolution on Screen Part 1",
+                "date": "9/23/2009",
+                "year": "2009",
+                "outlet": "Moving Image Source",
+                "vimeoId": "130812698",
+                "methods": "",
+                "topics": "Chinese Cinema\n1950s Cinema\nAsian Cinema/Museum of the Moving Image/1960s Cinema/1940s Cinema"
+        },
+        {
+                "id": "72",
+                "title": "A Revolution on Screen Part 2",
+                "date": "9/23/2009",
+                "year": "2009",
+                "outlet": "Moving Image Source",
+                "vimeoId": "130812753",
+                "methods": "",
+                "topics": "Chinese Cinema/1950s Cinema\nAsian Cinema/Museum of the Moving Image/1960s Cinema"
+        },
+        {
+                "id": "76",
+                "title": "The Inception of Movie Editing",
+                "date": "12/16/2010",
+                "year": "2010",
+                "outlet": "Fandor",
+                "vimeoId": "128220350",
+                "methods": "",
+                "topics": "/Silent Film/Action Filmmaking/2000's Cinema/Hollywood"
+        },
+        {
+                "id": "77",
+                "title": "Micky vs Marky: The Same Fight Twice",
+                "date": "1/15/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "34333647",
+                "methods": "",
+                "topics": "Television/Action Filmmaking/2000's Cinema/ Cinematography"
+        },
+        {
+                "id": "78",
+                "title": "Do-It-Yourself Auteurs: A Cinematic Blizzard",
+                "date": "2/20/2011",
+                "year": "2011",
+                "outlet": "RogerEbert.com",
+                "vimeoId": "22363893",
+                "methods": "",
+                "topics": "2010s Cinema/1920s Cinema/2000's Cinema/ Cinematography/Low Budget"
+        },
+        {
+                "id": "79",
+                "title": "The Good \"Bad\" Acting of Juliette Binoche",
+                "date": "3/7/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "202532541",
+                "methods": "",
+                "topics": "Acting / Performance//French Cinema/ International Film/2000's Cinema/ 1990s Cinema/European Cinema"
+        },
+        {
+                "id": "80",
+                "title": "Oxhide II with David Bordwell",
+                "date": "4/20/2011",
+                "year": "2011",
+                "outlet": "Moving Image Source",
+                "vimeoId": "22679791",
+                "methods": "",
+                "topics": "Independent Filmmaking/Experimental Cinema\nChinese Cinema\nAsian Cinema/Museum of the Moving Image/2000's Cinema /Cinematography/Low Budget"
+        },
+        {
+                "id": "81",
+                "title": "New Beginnings: Opening Moments in Six Contemporary Chinese Films",
+                "date": "4/22/2011",
+                "year": "2011",
+                "outlet": "Moving Image Source",
+                "vimeoId": "22733886",
+                "methods": "",
+                "topics": "Independent Filmmaking/Chinese Cinema\n2010s Cinema\nAsian Cinema/Museum of the Moving Image/2000's Cinema/Low Budget"
+        },
+        {
+                "id": "83",
+                "title": "Diary on David Holzman Part 1: The Sons and Daughters of David",
+                "date": "6/13/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "25038941",
+                "methods": "",
+                "topics": "Independent Filmmaking/Experimental Cinema\nDocumentary/1960s Cinema/Low Budget"
+        },
+        {
+                "id": "84",
+                "title": "Diary on David Holzman Part 2: Getting to the Real Stuff",
+                "date": "6/13/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "25046897",
+                "methods": "",
+                "topics": "Independent Filmmaking/Experimental Cinema\nDocumentary/1960s Cinema"
+        },
+        {
+                "id": "85",
+                "title": "Ebert Presents: Movies in China",
+                "date": "7/10/2011",
+                "year": "2011",
+                "outlet": "Roger Ebert Presents At the Movies",
+                "vimeoId": "26234671",
+                "methods": "",
+                "topics": "Chinese Cinema/2010s Cinema\nAsian Cinema/Television/Documentary/ International Film/Low Budget"
+        },
+        {
+                "id": "86",
+                "title": "Night Shift: Claire Denis on 35 Shots of Rum",
+                "date": "8/3/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "202538319",
+                "methods": "Scene Analysis",
+                "topics": "Women Filmmakers/Music//French Cinema/Auteurs/ International Film/2000's Cinema/ Cinematography"
+        },
+        {
+                "id": "87",
+                "title": "Roger Ebert on 35 Shots of Rum",
+                "date": "8/7/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "202538299",
+                "methods": "",
+                "topics": "Women Filmmakers//French Cinema/Auteurs/ International Film/European Cinema"
+        },
+        {
+                "id": "88",
+                "title": "Poetry with Manohla Dargis",
+                "date": "8/23/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "198457474",
+                "methods": "",
+                "topics": "2010s Cinema\nEditing/Asian Cinema/ International Film/Mystery/Crime"
+        },
+        {
+                "id": "89",
+                "title": "Cowards Bend the Knee Video Essay",
+                "date": "9/18/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "198456959",
+                "methods": "",
+                "topics": "Independent Filmmaking/Experimental Cinema\nSilent Film/Low Budget"
+        },
+        {
+                "id": "90",
+                "title": "Fall: A Video Poem for Buster Keaton",
+                "date": "12/1/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "198457585",
+                "methods": "",
+                "topics": "Silent Film/1920s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "91",
+                "title": "The Spielberg Face",
+                "date": "12/13/2011",
+                "year": "2011",
+                "outlet": "Fandor",
+                "vimeoId": "199572277",
+                "methods": "Best of Kevin B. Lee",
+                "topics": "Acting / Performance/1970s Cinema/2000's Cinema/1990s Cinema /Cinematography/1980s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "92",
+                "title": "Film Socialisme in Navajo Chinese",
+                "date": "1/9/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198457948",
+                "methods": "",
+                "topics": "Experimental Cinema\n2010s Cinema\n/French Cinema/Auteurs/ International Film/European Cinema"
+        },
+        {
+                "id": "93",
+                "title": "Star Wars Vertigoed",
+                "date": "1/10/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "34862611",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "94",
+                "title": "The Phantom Menace Vertigoed",
+                "date": "1/10/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "34880297",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "95",
+                "title": "Rocky Vertigoed",
+                "date": "1/10/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "202540166",
+                "methods": "",
+                "topics": "Indiewire Press Play/American Cinema"
+        },
+        {
+                "id": "96",
+                "title": "Rocky IV Vertigoed",
+                "date": "1/10/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "202540186",
+                "methods": "",
+                "topics": "Indiewire Press Play"
+        },
+        {
+                "id": "97",
+                "title": "Five Sundance Classics",
+                "date": "1/17/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198461944",
+                "methods": "",
+                "topics": "Film Festival\nIndependent Filmmaking\n2010s Cinema\nAmerican Cinema"
+        },
+        {
+                "id": "98",
+                "title": "What's Opera Doc? Vertigoed",
+                "date": "1/18/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "35357553",
+                "methods": "",
+                "topics": "1950s Cinema\nMusic/Hollywood"
+        },
+        {
+                "id": "99",
+                "title": "The Existential Noir of Michelangelo Antonioni",
+                "date": "1/24/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198458673",
+                "methods": "",
+                "topics": "1950s Cinema/Auteurs/ International Film/European Cinema/Neo-Realism/Italian Cinema"
+        },
+        {
+                "id": "100",
+                "title": "Jackass Number Two Vertigoed",
+                "date": "1/25/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "35375973",
+                "methods": "",
+                "topics": "Music/Hollywood"
+        },
+        {
+                "id": "101",
+                "title": "Rotterdam Film Festival Highlights",
+                "date": "2/3/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "202540829",
+                "methods": "",
+                "topics": "Film Festival\n2010s Cinema\n International Film"
+        },
+        {
+                "id": "102",
+                "title": "Should Win: Press Play's 2012 Oscar for Best Supporting Actor",
+                "date": "2/7/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "36005852",
+                "methods": "",
+                "topics": "Indiewire Press Play/Academy Awards / Oscars"
+        },
+        {
+                "id": "103",
+                "title": "Should Win: Press Play's 2012 Oscar for Best Supporting Actress",
+                "date": "2/8/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "35949148",
+                "methods": "",
+                "topics": "Indiewire Press Play/Academy Awards / Oscars\nGender and Sexuality"
+        },
+        {
+                "id": "104",
+                "title": "Should Win: Press Play's 2012 Oscar for Best Actress",
+                "date": "2/9/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "202626440",
+                "methods": "",
+                "topics": "Indiewire Press Play/Academy Awards / Oscars\n2010s Cinema\nActing / Performance/American Cinema"
+        },
+        {
+                "id": "105",
+                "title": "Paradise Lost: Ursula Meier's Home",
+                "date": "2/9/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198459318",
+                "methods": "",
+                "topics": "Women Filmmakers//French Cinema/ International Film/European Cinema"
+        },
+        {
+                "id": "106",
+                "title": "Should Win: Press Play's 2012 Oscar for Best Director",
+                "date": "2/10/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "202626535",
+                "methods": "",
+                "topics": "Directing/2010s Cinema\nAuteurs/American Cinema"
+        },
+        {
+                "id": "107",
+                "title": "Everyone Else",
+                "date": "2/11/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198456905",
+                "methods": "Scene Analysis",
+                "topics": "Gender and Sexuality\nGerman Cinema\nMusic/Auteurs/ International Film/European Cinema"
+        },
+        {
+                "id": "108",
+                "title": "Beyond Hugo: The First Movie Magicians",
+                "date": "2/22/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198460624",
+                "methods": "",
+                "topics": "1910s Cinema/Silent Film/1920s Cinema/Auteurs"
+        },
+        {
+                "id": "109",
+                "title": "An Open Source Epic: Sita Sings the Blues",
+                "date": "2/25/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198458241",
+                "methods": "",
+                "topics": "/American Cinema"
+        },
+        {
+                "id": "110",
+                "title": "Looking vs. Touching",
+                "date": "3/7/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198458865",
+                "methods": "Best of Kevin B. Lee",
+                "topics": "Women Filmmakers/2010s Cinema\n/French Cinema/ International Film/European Cinema / Cinematography/Hollywood"
+        },
+        {
+                "id": "111",
+                "title": "A Smile for Griffith",
+                "date": "3/13/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198461287",
+                "methods": "Scene Analysis",
+                "topics": "Directing/1910s Cinema/Auteurs/American Cinema/Hollywood"
+        },
+        {
+                "id": "112",
+                "title": "Anatomy of a Griffith Scene",
+                "date": "3/14/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198460754",
+                "methods": "",
+                "topics": "Directing/Silent Film/1920s Cinema/Action Filmmaking/Auteurs/American Cinema"
+        },
+        {
+                "id": "113",
+                "title": "Lech Majewski's Stillness in Motion",
+                "date": "3/20/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198459804",
+                "methods": "Composition and Framing",
+                "topics": "Art/2010s Cinema\nAuteurs/ International Film/European Cinema / Cinematography/Hollywood"
+        },
+        {
+                "id": "114",
+                "title": "Mad Men: Carousel",
+                "date": "3/22/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "203271808",
+                "methods": "Scene Analysis",
+                "topics": "Indiewire Press Play/Acting / Performance/Television/2000's Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "115",
+                "title": "Mad Men: The Sad Clown Dress",
+                "date": "3/22/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "203271693",
+                "methods": "",
+                "topics": "Indiewire Press Play/Acting / Performance/Television/2000's Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "116",
+                "title": "Mad Men: Lawnmower",
+                "date": "3/22/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "203271643",
+                "methods": "",
+                "topics": "Indiewire Press Play/Television/2000's Cinema/American Cinema"
+        },
+        {
+                "id": "117",
+                "title": "Mad Men: The Fight",
+                "date": "3/22/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "203271598",
+                "methods": "Scene Analysis",
+                "topics": "Screenwriting and Dialogue/Directing/Indiewire Press Play\n\nNarrative and Story\n2010s Cinema\nActing / Performance/Television/American Cinema/Hollywood"
+        },
+        {
+                "id": "118",
+                "title": "Top Five Mad Men Moments",
+                "date": "3/22/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "203271562",
+                "methods": "Scene Analysis",
+                "topics": "Indiewire Press Play/2010s Cinema\n2010s Cinema\nTelevision/2000's Cinema/American Cinema"
+        },
+        {
+                "id": "119",
+                "title": "Hal Hartley's Must See Moments",
+                "date": "3/27/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198460317",
+                "methods": "",
+                "topics": "1990s Cinema/Low Budget"
+        },
+        {
+                "id": "120",
+                "title": "The Hardcore History Lessons of Koji Wakamatsu",
+                "date": "4/10/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198460125",
+                "methods": "",
+                "topics": "Japanese Cinema/Gender and Sexuality\n2010s Cinema\nAsian Cinema/History Films/ International Film/Low Budget"
+        },
+        {
+                "id": "121",
+                "title": "Ceylan's Faces",
+                "date": "4/12/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198462258",
+                "methods": "Composition and Framing",
+                "topics": "International Film/Cinematography"
+        },
+        {
+                "id": "122",
+                "title": "Alloy Orchestra's Wild and Weird Process",
+                "date": "4/17/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198462836",
+                "methods": "",
+                "topics": "Experimental Cinema/Editing/1910s Cinema/Silent Film/1920s Cinema/ Music/Hollywood"
+        },
+        {
+                "id": "123",
+                "title": "On the Next Mad Men",
+                "date": "4/23/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "203271884",
+                "methods": "",
+                "topics": "Indiewire Press Play/Editing/Television/American Cinema"
+        },
+        {
+                "id": "124",
+                "title": "Utopia Online",
+                "date": "4/25/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198463375",
+                "methods": "Internet / Desktop Cinema",
+                "topics": "Independent Filmmaking\nExperimental Cinema\n2010s Cinema\nAmerican Cinema"
+        },
+        {
+                "id": "125",
+                "title": "In Praise of Maya Deren",
+                "date": "4/30/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198463282",
+                "methods": "Composition and Framing",
+                "topics": "Women Filmmakers/Directing/Gender and Sexuality\nExperimental Cinema\nAuteurs/ Cinematography/Low Budget/American Cinema"
+        },
+        {
+                "id": "126",
+                "title": "Deceptive Surfaces: Films of Christian Petzold",
+                "date": "5/7/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198463618",
+                "methods": "",
+                "topics": "German Cinema\n2010s Cinema\n International Film/Crime/European Cinema"
+        },
+        {
+                "id": "127",
+                "title": "Jonathan Rosenbaum on Satantango",
+                "date": "5/10/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "56355775",
+                "methods": "Composition and Framing",
+                "topics": "Directing/ Indiewire Press Play\nJonathan Rosenbaum/Auteurs/1990s Cinema / Cinematography"
+        },
+        {
+                "id": "128",
+                "title": "Law and Disorder in THE OTHER HALF",
+                "date": "5/12/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "203276524",
+                "methods": "",
+                "topics": "Independent Filmmaking\nChinese Cinema\nAsian Cinema/ International Film/2000's Cinema"
+        },
+        {
+                "id": "129",
+                "title": "Sight and Sound Film Poll: An International Tribute to Roger Ebert and His Favorite Films",
+                "date": "5/22/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "42638994",
+                "methods": "",
+                "topics": "Indiewire Press Play"
+        },
+        {
+                "id": "130",
+                "title": "War Movies for People Who Don't Like War Movies",
+                "date": "5/23/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198465805",
+                "methods": "",
+                "topics": "2010s Cinema\nDocumentary//French Cinema/European Cinema/Low Budget"
+        },
+        {
+                "id": "131",
+                "title": "Molly Haskell on Claire's Knee",
+                "date": "5/24/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "42747897",
+                "methods": "",
+                "topics": "Sight & Sound/Directing\nIndiewire Press Play\nGender and Sexuality\n/French Cinema/Auteurs/ International Film/2000's Cinema/1960s Cinema/Comedy"
+        },
+        {
+                "id": "132",
+                "title": "Hacking Haneke",
+                "date": "5/27/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "130256498",
+                "methods": "Scene Analysis",
+                "topics": "Directing\nExperimental Cinema\nEditing/Auteurs/ International Film/1990s Cinema/European Cinema/1980s Cinema"
+        },
+        {
+                "id": "133",
+                "title": "Vadim Rizov on Anthem",
+                "date": "5/27/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "42926326",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Sight & Sound/Indiewire Press Play\nAsian Cinema/Auteurs( International Film / Cinematography"
+        },
+        {
+                "id": "134",
+                "title": "Ekkehard Knorer and Michael Baute on Under the Bridges",
+                "date": "5/29/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "43059736",
+                "methods": "",
+                "topics": "Sight & Sound/Indiewire Press Play\n\nGerman Cinema\n1950s Cinema\n International Film/European Cinema / Cinematography"
+        },
+        {
+                "id": "135",
+                "title": "Three Songs for Todd Solondz",
+                "date": "6/5/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "43750473",
+                "methods": "",
+                "topics": "Directing\nIndependent Filmmaking\nMusic/Auteurs/1990s Cinema/Comedy/Hollywood"
+        },
+        {
+                "id": "136",
+                "title": "Gay Secrets of the Classic Hollywood Closet",
+                "date": "6/7/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198465547",
+                "methods": "",
+                "topics": "Gender and Sexuality\n1950s Cinema\nActing / Performance/1960s Cinema/1940s Cinema/American Cinema"
+        },
+        {
+                "id": "137",
+                "title": "Interface 2.0",
+                "date": "6/10/2012",
+                "year": "2012",
+                "outlet": "Frames Cinema Journal",
+                "vimeoId": "199578794",
+                "methods": "Internet / Desktop Cinema",
+                "topics": "Art/German Cinema\nExperimental Cinema\nEditing/1990s Cinema"
+        },
+        {
+                "id": "138",
+                "title": "Adrian Martin on L'Enfant Secret",
+                "date": "6/13/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "43541663",
+                "methods": "",
+                "topics": "Sight & Sound/Directing\nIndiewire Press Play\n/French Cinema/1970s Cinema/Auteurs/ International Film/ Cinematography/Low Budget/Hollywood"
+        },
+        {
+                "id": "139",
+                "title": "A Death Foretold: Foreshadowing in Mad Men",
+                "date": "6/15/2012",
+                "year": "2012",
+                "outlet": "Vulture",
+                "vimeoId": "43871383",
+                "methods": "",
+                "topics": "Narrative and Story/2010s Cinema\nTelevision\nAmerican Cinema"
+        },
+        {
+                "id": "140",
+                "title": "Nicole Brenez on The Hour of the Furnaces",
+                "date": "6/19/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "43724206",
+                "methods": "",
+                "topics": "Political / Activist Filmmaking/Sight & Sound\n/Race and Diveristy\nIndiewire Press Play\nHistory Films/ International Film/South American Cinema\n1960s Cinema/Low Budget"
+        },
+        {
+                "id": "141",
+                "title": "Reality vs. Fiction in Animal Movies",
+                "date": "6/20/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198464298",
+                "methods": "Scene Analysis",
+                "topics": "Directing\nIndiewire Press Play\n2010s Cinema\nDocumentary/ International Film/1990s Cinema"
+        },
+        {
+                "id": "142",
+                "title": "Matt Porterfield and the Art of the Question",
+                "date": "6/26/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198466122",
+                "methods": "",
+                "topics": "Screenwriting and Dialogue/Directing\nIndependent Filmmaking\n2010s Cinema\nActing / Performance/2000's Cinema/Low Budget/American Cinema"
+        },
+        {
+                "id": "144",
+                "title": "Beaver's Lodge: The Razor's Edge",
+                "date": "8/1/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "42303968",
+                "methods": "Documentary",
+                "topics": "1940s Cinema/American Cinema"
+        },
+        {
+                "id": "145",
+                "title": "Sight and Sound Film Poll: Two of the Greatest",
+                "date": "8/1/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198464170",
+                "methods": "",
+                "topics": "Sight & Sound\nExperimental Cinema\nSilent Film/1920s Cinema/Documentary/ International Film/Russian and Soviet Cinema/1990s Cinema/European Cinema/Comedy"
+        },
+        {
+                "id": "146",
+                "title": "Doris Wishman",
+                "date": "8/7/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198464369",
+                "methods": "",
+                "topics": "Women Filmmakers/Gender and Sexuality\n1970s Cinema/Auteurs/1960s Cinema/Comedy/Low Budget"
+        },
+        {
+                "id": "147",
+                "title": "Weeknd at the House of Bava",
+                "date": "8/21/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198464558",
+                "methods": "Composition and Framing",
+                "topics": "Directing\nGender and Sexuality\nMusic/ International Film/European Cinema/Italian Cinema/1960s Cinema / Cinematography/Hollywood/Horror"
+        },
+        {
+                "id": "148",
+                "title": "Keaton Sarris",
+                "date": "8/14/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198464696",
+                "methods": "",
+                "topics": "Directing\nSilent Film/1920s Cinema./Acting / Performance/Action Filmmaking/Auteurs/Comedy/American Cinema"
+        },
+        {
+                "id": "149",
+                "title": "Chinese Independents (BIFF)",
+                "date": "8/29/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198464895",
+                "methods": "",
+                "topics": "Political / Activist Filmmaking/Directing\nFilm Festival\nIndependent Filmmaking\nChinese Cinema\n2010s Cinema\nAsian Cinema/Documentary/ International Film/Low Budget"
+        },
+        {
+                "id": "150",
+                "title": "Three Closings and Four Highlights: The Beijing Independent Film Festival",
+                "date": "8/30/2012",
+                "year": "2012",
+                "outlet": "Sight & Sound",
+                "vimeoId": "198464797",
+                "methods": "",
+                "topics": "Sight & Sound\nWomen Filmmakers\nFilm Festival\nIndependent Filmmaking\nChinese Cinema\n2010s Cinema\nAsian Cinema/ International Film/Low Budget"
+        },
+        {
+                "id": "151",
+                "title": "Mapping the Long Take: Bela Tarr and Miklos Jancso",
+                "date": "9/14/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198466203",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Directing/2010s Cinema\nAction Filmmaking/ International Film/1960s Cinema/ Cinematography"
+        },
+        {
+                "id": "152",
+                "title": "Reel Islam",
+                "date": "9/19/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198464954",
+                "methods": "",
+                "topics": "Race and Diveristy\n International Film/1990s Cinema"
+        },
+        {
+                "id": "153",
+                "title": "Anatomy of a Sex Scene",
+                "date": "9/25/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198465093",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Directing\nGender and Sexuality\n2010s Cinema\nAuteurs/ International Film / Cinematography"
+        },
+        {
+                "id": "155",
+                "title": "The Portuguese Process",
+                "date": "10/8/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198465228",
+                "methods": "Documentary",
+                "topics": "Directing/Music/Documentary/Auteurs/ International Film/2000's Cinema/European Cinema/Low Budget"
+        },
+        {
+                "id": "156",
+                "title": "Party Crashing Politics with Philip Seymour Hoffman",
+                "date": "10/17/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198465694",
+                "methods": "",
+                "topics": "Political / Activist Filmmaking/Directing\nDocumentary/2000's Cinema/American Cinema"
+        },
+        {
+                "id": "157",
+                "title": "Miike Mutations",
+                "date": "10/20/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198465889",
+                "methods": "",
+                "topics": "Japanese Cinema/Action Filmmaking/Auteurs/Low Budget/Horror"
+        },
+        {
+                "id": "158",
+                "title": "Revenge of the Great Zombie Movies",
+                "date": "10/27/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198466364",
+                "methods": "",
+                "topics": "Independent Filmmaking/1930 Cinema/1960s Cinema/Low Budget/Hollywood"
+        },
+        {
+                "id": "159",
+                "title": "Abraham Lincoln in Movies and TV",
+                "date": "10/28/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198466480",
+                "methods": "",
+                "topics": "History Films/American Cinema"
+        },
+        {
+                "id": "160",
+                "title": "Growing Up a Bond Girl",
+                "date": "10/29/2012",
+                "year": "2012",
+                "outlet": "Indiewire Press Play",
+                "vimeoId": "52424644",
+                "methods": "Personal video essay",
+                "topics": "Indiewire Press Play/Gender and Sexuality\nBritish Cinema/1970s Cinema/1960s Cinema/American Cinema"
+        },
+        {
+                "id": "161",
+                "title": "Viewing Between the Lines: Hong Sang-soo's THE DAY HE ARRIVES",
+                "date": "11/6/2012",
+                "year": "2012",
+                "outlet": "Cinema Guild",
+                "vimeoId": "50379364",
+                "methods": "Composition and Framing\nDocumentary/Scene Analysis",
+                "topics": "Narrative and Story/2010s Cinema\nEditing/Auteurs/Low Budget"
+        },
+        {
+                "id": "162",
+                "title": "Making Football Movies Outside the NFL",
+                "date": "11/15/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198466601",
+                "methods": "",
+                "topics": "Directing"
+        },
+        {
+                "id": "163",
+                "title": "An Evening with Lawrence Jordan",
+                "date": "11/15/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "204422484",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "164",
+                "title": "Paul thomas Anderson - Every Whip Pan",
+                "date": "",
+                "year": "2012",
+                "outlet": "none",
+                "vimeoId": "52970914",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "165",
+                "title": "Paul Thomas Anderson - Every Symmetrical Two Shot",
+                "date": "",
+                "year": "2012",
+                "outlet": "none",
+                "vimeoId": "53023544",
+                "methods": "",
+                "topics": "Auteurs"
+        },
+        {
+                "id": "166",
+                "title": "The Career of Paul Thomas Anderson in Five Shots",
+                "date": "11/19/2012",
+                "year": "2012",
+                "outlet": "Sight & Sound",
+                "vimeoId": "56335284",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "167",
+                "title": "First Films and the Power of Padding",
+                "date": "11/23/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198466697",
+                "methods": "",
+                "topics": "Screenwriting and Dialogue/Directing\nNarrative and Story\nIndependent Filmmaking\n1950s Cinema\nEditing/1970s Cinema/Low Budget/American Cinema"
+        },
+        {
+                "id": "168",
+                "title": "50 Essential Chinese Films",
+                "date": "12/1/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198466793",
+                "methods": "",
+                "topics": "Chinese Cinema\nAsian Cinema/ International Film"
+        },
+        {
+                "id": "169",
+                "title": "12 for 2012",
+                "date": "12/20/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198467304",
+                "methods": "Best of / Lists",
+                "topics": "2010s Cinema"
+        },
+        {
+                "id": "170",
+                "title": "Essential Online Videos of 2012",
+                "date": "12/20/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198467142",
+                "methods": "",
+                "topics": "2010s Cinema"
+        },
+        {
+                "id": "171",
+                "title": "Foreign Films Gangnam Style",
+                "date": "12/27/2012",
+                "year": "2012",
+                "outlet": "Fandor",
+                "vimeoId": "198467409",
+                "methods": "",
+                "topics": "2010s Cinema/Music/ International Film"
+        },
+        {
+                "id": "172",
+                "title": "Linklater's Slacker",
+                "date": "01/03/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204428696",
+                "methods": "",
+                "topics": "Directing/Independent Filmmaking\n1990s Cinema/ Scene Analysis/Low Budget/American Cinema"
+        },
+        {
+                "id": "173",
+                "title": "The Best Films of 1922",
+                "date": "01/10/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204428541",
+                "methods": "Best of / Lists",
+                "topics": "Silent Film/1920s Cinema"
+        },
+        {
+                "id": "174",
+                "title": "The CGI Animal Kingdom of Rhythm and Hues",
+                "date": "1/21/2013",
+                "year": "2013",
+                "outlet": "Sight & Sound",
+                "vimeoId": "57860965",
+                "methods": "",
+                "topics": "Sight & Sound\n Special Effects/American Cinema"
+        },
+        {
+                "id": "175",
+                "title": "Who Should Win the Oscar for Best Supporting Actor?",
+                "date": "1/22/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "202713273",
+                "methods": "",
+                "topics": "Academy Awards / Oscars\nActing / Performance/American Cinema/Hollywood"
+        },
+        {
+                "id": "176",
+                "title": "Who Should Win the Oscar for Best Supporting Actress?",
+                "date": "1/22/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "59580982",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/American Cinema/Hollywood"
+        },
+        {
+                "id": "177",
+                "title": "Who Should Win the Oscar for Best Actor?",
+                "date": "1/24/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "202711810",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Acting / Performance/American Cinema/Hollywood"
+        },
+        {
+                "id": "178",
+                "title": "Who Should Win the Oscar for Best Actress?",
+                "date": "1/29/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "203015300",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Acting / Performance/American Cinema/Hollywood"
+        },
+        {
+                "id": "179",
+                "title": "Why Silver Linings Playbook Should Win the Oscar for Best Picture",
+                "date": "2/5/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "202714589",
+                "methods": "",
+                "topics": "Directing/Academy Awards / Oscars\n/American Cinema"
+        },
+        {
+                "id": "180",
+                "title": "Best of Berlinale 2013",
+                "date": "2/13/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204431094",
+                "methods": "Best of / Lists",
+                "topics": "Film Festival\n2010s Cinema\n International Film"
+        },
+        {
+                "id": "181",
+                "title": "What Does China's Greatest Film Sound Like?",
+                "date": "2/14/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "20442944",
+                "methods": "",
+                "topics": "Chinese Cinema\nMusic/Asian Cinema/ International Film/1940s Cinema"
+        },
+        {
+                "id": "182",
+                "title": "What Does Oscar Winning Cinematography Look Like?",
+                "date": "2/18/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "205028001",
+                "methods": "Composition and Framing",
+                "topics": "2010s Cinema\nCinematography/Scene Analysis/American Cinema"
+        },
+        {
+                "id": "183",
+                "title": "Jonathan Rosenbaum, Present",
+                "date": "2/27/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204431764",
+                "methods": "Personal video essay",
+                "topics": "Jonathan Rosenbaum/American Cinema"
+        },
+        {
+                "id": "184",
+                "title": "How Carl Dreyer Created a Cinematic Uncanny",
+                "date": "3/18/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204430158",
+                "methods": "Composition and Framing / Best of Kevin B. Lee",
+                "topics": "Directing/Editing/Auteurs/ International Film/1930 Cinema/Mystery/European Cinema/ Cinematography/Horror"
+        },
+        {
+                "id": "185",
+                "title": "The Gospel Faces of Pier Paolo Pasolini",
+                "date": "3/20/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204430481",
+                "methods": "Documentary",
+                "topics": "Directing/Acting / Performance/Auteurs/European Cinema/Italian Cinema/1960s Cinema"
+        },
+        {
+                "id": "186",
+                "title": "Funner than Fiction",
+                "date": "3/27/2013",
+                "year": "2013",
+                "outlet": "Sight & Sound",
+                "vimeoId": "62426171",
+                "methods": "Documentary",
+                "topics": "2010s Cinema\nDocumentary"
+        },
+        {
+                "id": "187",
+                "title": "Chinese Realities, Documentary Visions",
+                "date": "5/6/2013",
+                "year": "2013",
+                "outlet": "MoMA",
+                "vimeoId": "65574725",
+                "methods": "Documentary",
+                "topics": "Chinese Cinema\nAsian Cinema/Documentary"
+        },
+        {
+                "id": "188",
+                "title": "Four Ways to Look at Chinese Realty",
+                "date": "5/15/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "64946850",
+                "methods": "",
+                "topics": "Independent Filmmaking\nChinese Cinema\nAsian Cinema/Documentary/ International Film/Low Budget"
+        },
+        {
+                "id": "189",
+                "title": "The Kumare Meditation at Ebertfest",
+                "date": "5/21/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "205023870",
+                "methods": "Documentary",
+                "topics": "Race and Diveristy\nFilm Festival\nIndependent Filmmaking\n2010s Cinema\nActing / Performance/American Cinema"
+        },
+        {
+                "id": "190",
+                "title": "Lives on the Line: Laura Poitras",
+                "date": "6/19/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "68525351",
+                "methods": "",
+                "topics": "Political / Activist Filmmaking/Independent Filmmaking\n2010s Cinema\nDocumentary/Auteurs"
+        },
+        {
+                "id": "191",
+                "title": "Patrick Wang's In the Family",
+                "date": "6/25/2013",
+                "year": "2013",
+                "outlet": "DVD",
+                "vimeoId": "60653619",
+                "methods": "",
+                "topics": "Race and Diveristy\nGender and Sexuality\nAsian Cinema/American Cinema"
+        },
+        {
+                "id": "192",
+                "title": "Jem Cohen's Ground Level Artistry",
+                "date": "6/26/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204434070",
+                "methods": "",
+                "topics": "Directing/Independent Filmmaking\nAuteurs/Low Budget/American Cinema"
+        },
+        {
+                "id": "193",
+                "title": "Experimental Fireworks",
+                "date": "6/27/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204434720",
+                "methods": "",
+                "topics": "Experimental Cinema"
+        },
+        {
+                "id": "194",
+                "title": "Keith Uhlich's Cinema Breakdown",
+                "date": "7/9/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204435372",
+                "methods": "Best of / Lists/Composition and Framing\nDocumentary/Personal video essay",
+                "topics": "Editing/Acting / Performance/Action Filmmaking/1990s Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "196",
+                "title": "The Flaherty Recitations",
+                "date": "7/13/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204433556",
+                "methods": "Race and Diveristy/Documentary",
+                "topics": ""
+        },
+        {
+                "id": "197",
+                "title": "The Essay Film: Some Thoughts of Discontent",
+                "date": "7/14/2013",
+                "year": "2013",
+                "outlet": "Sight & Sound",
+                "vimeoId": "73733888",
+                "methods": "Personal video essay",
+                "topics": "Political / Activist Filmmaking/Sight & Sound\nExperimental Cinema\nDocumentary/"
+        },
+        {
+                "id": "198",
+                "title": "Bruce Lee Before and After the Dragon",
+                "date": "7/18/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204436265",
+                "methods": "Documentary",
+                "topics": "Race and Diveristy\nChinese Cinema\nActing / Performance/Asian Cinema/Action Filmmaking/1970s Cinema/Comedy"
+        },
+        {
+                "id": "199",
+                "title": "Elements of the Essay Film",
+                "date": "7/24/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "90150897",
+                "methods": "",
+                "topics": "Experimental Cinema/2010s Cinema\nEditing/Music/Documentary"
+        },
+        {
+                "id": "200",
+                "title": "Raul Ruiz' Night Across the Street",
+                "date": "7/30/2013",
+                "year": "2013",
+                "outlet": "Cinema Guild",
+                "vimeoId": "67100704",
+                "methods": "Composition and Framing",
+                "topics": "Directing/Auteurs/ International Film/South American Cinema\nCinematography"
+        },
+        {
+                "id": "201",
+                "title": "Every Fight in Wong Kar Wai's The Grandmaster",
+                "date": "8/13/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204443343",
+                "methods": "Best of / Lists/Composition and Framing\nScene Analysis",
+                "topics": "Directing/Chinese Cinema\n2010s Cinema\nEditing/Asian Cinema/Action Filmmaking/Action Filmmaking/Auteurs/ International Film/ Cinematography"
+        },
+        {
+                "id": "203",
+                "title": "Real Film Radicals",
+                "date": "8/20/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204440543",
+                "methods": "Documentary",
+                "topics": "Political / Activist Filmmaking/Race and Diveristy\nLow Budget"
+        },
+        {
+                "id": "204",
+                "title": "Steadicam Money Shots in Rivers and Tides",
+                "date": "9/10/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204439076",
+                "methods": "Composition and Framing",
+                "topics": "Art/Documentary/ International Film/2000's Cinema/European Cinema/ Cinematography"
+        },
+        {
+                "id": "205",
+                "title": "The Soundless Fury of Kate Lyn Sheil",
+                "date": "9/18/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204436555",
+                "methods": "Composition and Framing",
+                "topics": "Women Filmmakers/Gender and Sexuality\n2010s Cinema\nActing / Performance/Low Budget/American Cinema"
+        },
+        {
+                "id": "206",
+                "title": "Tracing a Movie in Google Maps",
+                "date": "9/25/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "107332966",
+                "methods": "Internet / Desktop Cinema",
+                "topics": "Narrative and Story/Independent Filmmaking\nEditing/ Cinematography/American Cinema"
+        },
+        {
+                "id": "207",
+                "title": "3 Businessmen",
+                "date": "10/3/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204443909",
+                "methods": "",
+                "topics": "British Cinema/Auteurs/ International Film/1990s Cinema/European Cinema/Comedy"
+        },
+        {
+                "id": "208",
+                "title": "Best of the 2013 Chicago International Film Festival",
+                "date": "10/14/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "205035727",
+                "methods": "",
+                "topics": "Film Festival\n2010s Cinema\nInternational Film"
+        },
+        {
+                "id": "209",
+                "title": "Young Judi Dench at Four in the Morning",
+                "date": "10/15/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204437365",
+                "methods": "",
+                "topics": "British Cinema/Acting / Performance/International Film/European Cinema/1960s Cinema"
+        },
+        {
+                "id": "210",
+                "title": "Mario Bava's Optic Orgy",
+                "date": "10/21/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204438060",
+                "methods": "Composition and Framing",
+                "topics": "1970s Cinema/Auteurs/International Film/European Cinema / Cinematography/Horror"
+        },
+        {
+                "id": "211",
+                "title": "39 Ways of Looking at Beauty",
+                "date": "10/30/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204443777",
+                "methods": "Composition and Framing",
+                "topics": "Race and Diveristy\nGender and Sexuality\n2010s Cinema\nLow Budget/American Cinema"
+        },
+        {
+                "id": "212",
+                "title": "Glitch Games in Computer Chess",
+                "date": "11/4/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204439784",
+                "methods": "Documentary",
+                "topics": "Screenwriting and Dialogue/Directing\nNarrative and Story\nExperimental Cinema\n2010s Cinema\nEditing/Auteurs/Low Budget/American Cinema"
+        },
+        {
+                "id": "213",
+                "title": "Meet Marlon Brando",
+                "date": "11/12/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204444214",
+                "methods": "Documentary",
+                "topics": "Experimental Cinema/2010s Cinema\nActing / Performance/Documentary/Auteurs/1960s Cinema/Low Budget/American Cinema"
+        },
+        {
+                "id": "214",
+                "title": "Five Ways to Read Leviatan",
+                "date": "11/22/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204440869",
+                "methods": "Composition and Framing",
+                "topics": "Documentary/Action Filmmaking/ Cinematography/Low Budget/American Cinema"
+        },
+        {
+                "id": "215",
+                "title": "Is This Cinerama?",
+                "date": "12/6/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204442226",
+                "methods": "Composition and Framing",
+                "topics": "1950s Cinema\n2010s Cinema\nCinematography/American Cinema/Hollywood"
+        },
+        {
+                "id": "216",
+                "title": "Best Movies of 2013",
+                "date": "12/13/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204444487",
+                "methods": "Best of / Lists",
+                "topics": "2010s Cinema"
+        },
+        {
+                "id": "217",
+                "title": "Questions of Visual Critical Studies",
+                "date": "12/17/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "82064963",
+                "methods": "Personal video essay",
+                "topics": ""
+        },
+        {
+                "id": "218",
+                "title": "Lessons Learned from 2013's Films",
+                "date": "12/19/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204445543",
+                "methods": "Documentary/  Best of Kevin B. Lee",
+                "topics": "Directing/Narrative and Story\n2010s Cinema\nAmerican Cinema"
+        },
+        {
+                "id": "219",
+                "title": "How to Have a Radical Holiday Party",
+                "date": "12/23/2013",
+                "year": "2013",
+                "outlet": "Fandor",
+                "vimeoId": "204445162",
+                "methods": "Scene Analysis",
+                "topics": "Japanese Cinema/Political / Activist Filmmaking\n/Directing\n2010s Cinema\nActing / Performance/Documentary/International Film/Comedy/ Low Budget/American Cinema"
+        },
+        {
+                "id": "220",
+                "title": "Who Deserves to Win the 2014 Oscar for Best Supporting Actor?",
+                "date": "1/26/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "85528295",
+                "methods": "",
+                "topics": "Hollywood"
+        },
+        {
+                "id": "221",
+                "title": "Who Deserves to Win the 2014 Oscar for Best Supporting Actress?",
+                "date": "1/27/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "85528294",
+                "methods": "",
+                "topics": "Hollywood"
+        },
+        {
+                "id": "222",
+                "title": "Who Deserves to Win the 2014 Oscar for Best Cinematography?",
+                "date": "1/28/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "85528296",
+                "methods": "",
+                "topics": "Action Filmmaking/ Cinematography/  Special Effects/Hollywood"
+        },
+        {
+                "id": "223",
+                "title": "Who Deserves the 2014 Oscar for Best Lead Actress?",
+                "date": "2/3/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "85746719",
+                "methods": "Shooting Down Pictures/Scene Analysis",
+                "topics": "Hollywood"
+        },
+        {
+                "id": "224",
+                "title": "Who Deserves the 2014 Oscar for Best Lead Actor?",
+                "date": "2/5/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "85931277",
+                "methods": "",
+                "topics": "History Films/Hollywood"
+        },
+        {
+                "id": "225",
+                "title": "Oscar 2014 Best Director Showdown",
+                "date": "2/11/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "86287068",
+                "methods": "",
+                "topics": "Auteurs/American Cinema/Hollywood"
+        },
+        {
+                "id": "226",
+                "title": "A Conversation with Siri about Spike Jonze's HER",
+                "date": "2/16/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "86838912",
+                "methods": "Composition and Framing\nDocumentary/Personal video essay",
+                "topics": "Gender and Sexuality\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "227",
+                "title": "Oscar 2014: A Personal Letter to the Best Foreign Language Film",
+                "date": "2/24/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "87432930",
+                "methods": "Documentary/Personal video essay",
+                "topics": "Political / Activist Filmmaking\nAsian Cinema/Documentary/Auteurs/International Film"
+        },
+        {
+                "id": "228",
+                "title": "True/False Film Fest Drunk Critics Roundtable",
+                "date": "3/5/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205519356",
+                "methods": "",
+                "topics": "2010s Cinema/Documentary/Low Budget"
+        },
+        {
+                "id": "229",
+                "title": "Filmmaking Lessons from Maya Deren",
+                "date": "3/12/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "88841695",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Narrative and Story\nGender and Sexuality\nIndependent Filmmaking\nExperimental Cinema\nEditing/Silent Film/ Cinematography"
+        },
+        {
+                "id": "230",
+                "title": "Andrei Tarkovsky's Cinematic Candles",
+                "date": "3/17/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "89347824",
+                "methods": "Documentary",
+                "topics": "Editing/Auteurs/International Film/ Russian and Soviet Cinema/1940s Cinema/1980's Cinema/Low Budget"
+        },
+        {
+                "id": "231",
+                "title": "Chris Marker: An Image Index",
+                "date": "3/19/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205527710",
+                "methods": "",
+                "topics": "Narrative and Story\nExperimental Cinema\nEditing/Documentary//French Cinema/International Film/2000's Cinema"
+        },
+        {
+                "id": "232",
+                "title": "Roger Ebert's All Time Top 10: Aguirre, the Wrath of God",
+                "date": "4/14/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205519739",
+                "methods": "",
+                "topics": "Directing\nGerman Cinema\n2010s Cinema\n1970s Cinema/Auteurs/International Film/European Cinema"
+        },
+        {
+                "id": "233",
+                "title": "An Independent Friendship: Joe Swanberg and Frank V. Ross",
+                "date": "4/18/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788989",
+                "methods": "",
+                "topics": "Low Budget"
+        },
+        {
+                "id": "234",
+                "title": "Hope for Film: Lessons from Ang Lee's Career",
+                "date": "5/4/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "96546085",
+                "methods": "",
+                "topics": "Film Industry/Independent Filmmaking\nAsian Cinema/Auteurs/International Film/American Cinema"
+        },
+        {
+                "id": "235",
+                "title": "Hope for Film: Six Keys to the Current State of Indie Film",
+                "date": "5/6/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "96546082",
+                "methods": "Documentary",
+                "topics": "Independent Filmmaking"
+        },
+        {
+                "id": "236",
+                "title": "Work Sex Glory: Tribute to Michael Glawogger",
+                "date": "5/21/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205520659",
+                "methods": "",
+                "topics": "Gender and Sexuality\n2010s Cinema\nDocumentary/European Cinema/American Cinema"
+        },
+        {
+                "id": "237",
+                "title": "Hope for Film: What New Filmmakers Need to Know",
+                "date": "5/27/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "96546084",
+                "methods": "",
+                "topics": "Film Industry"
+        },
+        {
+                "id": "238",
+                "title": "Hope for Film: Vanessa and Ted Hope on Diversity in Filmmaking",
+                "date": "5/27/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "96546083",
+                "methods": "",
+                "topics": "Race and Diveristy\nGender and Sexuality\nIndependent Filmmaking\nAmerican Cinema"
+        },
+        {
+                "id": "239",
+                "title": "Amazonas Film Festival: From Aguirre to Now",
+                "date": "6/1/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205521478",
+                "methods": "Documentary",
+                "topics": "Film Industry/Film Festival\n2010s Cinema\nInternational Film/South American Cinema"
+        },
+        {
+                "id": "240",
+                "title": "Transformers: The Premake",
+                "date": "6/17/2014",
+                "year": "2014",
+                "outlet": "None",
+                "vimeoId": "101179538",
+                "methods": "Internet / Desktop Cinema/Documentary/Personal video essay/Shooting Down Pictures",
+                "topics": "Film Industry/Political / Activist Filmmaking\n/Race and Diveristy\nNarrative and Story\nExperimental Cinema\nChinese Cinema\nEditing/Documentary/Action Filmmaking/International Film/ Special Effects/Hollywood"
+        },
+        {
+                "id": "241",
+                "title": "Transformers: Amateur Video in the Expanded Field",
+                "date": "6/25/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205529818",
+                "methods": "Internet / Desktop Cinema/Shooting Down Pictures",
+                "topics": "Film Industry/Independent Filmmaking\nExperimental Cinema\n2010s Cinema\nAsian Cinema/Documentary/ Special Effects/Low Budget/"
+        },
+        {
+                "id": "242",
+                "title": "Playing Cinema with Lori Felker",
+                "date": "6/25/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205520073",
+                "methods": "",
+                "topics": "Directing\nWomen Filmmakers\nNarrative and Story\nIndependent Filmmaking\nExperimental Cinema\n2010s Cinema\nLow Budget"
+        },
+        {
+                "id": "243",
+                "title": "Top Five Americas in Hal Hartley's My America",
+                "date": "6/27/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205521857",
+                "methods": "Best of / Lists",
+                "topics": "Screenwriting and Dialogue/Independent Filmmaking\n2010s Cinema\nAuteurs/Low Budget/Hollywood"
+        },
+        {
+                "id": "244",
+                "title": "Zero Gravity",
+                "date": "6/29/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "99493240",
+                "methods": "Composition and Framing\nShooting Down Pictures",
+                "topics": "Art/Experimental Cinema\n Special Effects"
+        },
+        {
+                "id": "245",
+                "title": "Beyond Bechdel: Testing Feminism in Film",
+                "date": "7/8/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788966",
+                "methods": "Internet / Desktop Cinema/ Best of Kevin B. Lee",
+                "topics": "Political / Activist Filmmaking\nGender and Sexuality"
+        },
+        {
+                "id": "246",
+                "title": "Strike Anywhere: Short Films by Barry Jenkins",
+                "date": "7/10/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789339",
+                "methods": "Internet / Desktop Cinema/Documentary/ Best of Kevin B. Lee",
+                "topics": "Women Filmmakers"
+        },
+        {
+                "id": "247",
+                "title": "The Many Voices of Roger Ebert and LIFE ITSELF",
+                "date": "7/17/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196762778",
+                "methods": "",
+                "topics": "Narrative and Story\n2010s Cinema\nDocumentary"
+        },
+        {
+                "id": "248",
+                "title": "Bechdel-sploitation: Erotic Films that Pass the Test",
+                "date": "7/19/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789307",
+                "methods": "",
+                "topics": "Auteurs/1930 Cinema"
+        },
+        {
+                "id": "249",
+                "title": "The Best Film of the Year So Far: THE STRANGE LITTLE CAT",
+                "date": "7/31/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788845",
+                "methods": "Composition and Framing/",
+                "topics": "Directing\n2010s Cinema"
+        },
+        {
+                "id": "250",
+                "title": "Orson Welles before CITIZEN KANE: TOO MUCH JOHNSON",
+                "date": "8/19/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789283",
+                "methods": "",
+                "topics": "Directing\nIndependent Filmmaking\nLow Budget"
+        },
+        {
+                "id": "251",
+                "title": "The Shanghai Film Museum",
+                "date": "8/24/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788734",
+                "methods": "Documentary",
+                "topics": "Chinese Cinema\nAsian Cinema/International Film"
+        },
+        {
+                "id": "252",
+                "title": "What *Was* Documentary?",
+                "date": "8/16/2014",
+                "year": "2014",
+                "outlet": "Sight & Sound",
+                "vimeoId": "103570827",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Sight & Sound/Directing\n\nRace and Diveristy\nIndependent Filmmaking\nExperimental Cinema\nEditing/Documentary//French Cinema/Auteurs/International Film/ Cinematography"
+        },
+        {
+                "id": "253",
+                "title": "Out 1 Solitaire",
+                "date": "9/4/2014",
+                "year": "2014",
+                "outlet": "MIFF/Mubi",
+                "vimeoId": "105206202",
+                "methods": "Internet / Desktop Cinema/Documentary/Scene Analysis",
+                "topics": "Narrative and Story\nExperimental Cinema\nEditing/Jonathan Rosenbaum/1970s Cinema/Auteurs/Mystery/Low Budget"
+        },
+        {
+                "id": "254",
+                "title": "Three Movies in One: WHO IS DAYANI CRISTAL?",
+                "date": "9/8/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789257",
+                "methods": "Documentary",
+                "topics": "Race and Diveristy\nNarrative and Story\n2010s Cinema\nEditing/Documentary/International Film/Low Budget"
+        },
+        {
+                "id": "255",
+                "title": "Manakamana Mergings",
+                "date": "9/10/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789227",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Women Filmmakers\nIndependent Filmmaking\nExperimental Cinema\n2010s Cinema\nEditing/Documentary/International Film/Cinematography"
+        },
+        {
+                "id": "256",
+                "title": "Rejecting Neorealism: Fellini and Antonioni",
+                "date": "9/24/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788868",
+                "methods": "Documentary/ Best of Kevin B. Lee",
+                "topics": "Directing\nAuteurs/European Cinema/Neo-Realism/Italian Cinema/American Cinema"
+        },
+        {
+                "id": "257",
+                "title": "The Greatest Documentaries of All Time",
+                "date": "9/30/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789194",
+                "methods": "Best of / Lists",
+                "topics": "Sight & Sound\nDocumentary/International Film"
+        },
+        {
+                "id": "258",
+                "title": "Wavelengths to Projections",
+                "date": "10/1/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789164",
+                "methods": "",
+                "topics": "Film Festival\nExperimental Cinema\n2010s Cinema"
+        },
+        {
+                "id": "259",
+                "title": "Best Films from the 50th Chicago International Film Festival",
+                "date": "10/10/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789153",
+                "methods": "Best of / Lists",
+                "topics": "Film Festival\n2010s Cinema\nInternational Film"
+        },
+        {
+                "id": "260",
+                "title": "Desktop Cinema Presentation",
+                "date": "10/22/2017",
+                "year": "2014",
+                "outlet": "SAIC",
+                "vimeoId": "108686170",
+                "methods": "Documentary",
+                "topics": ""
+        },
+        {
+                "id": "261",
+                "title": "A Documentary Monument: KARAMAY",
+                "date": "10/19/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789127",
+                "methods": "",
+                "topics": "Political / Activist Filmmaking/Independent Filmmaking\nChinese Cinema\n2010s Cinema\nAsian Cinema/Documentary/International Film"
+        },
+        {
+                "id": "262",
+                "title": "10 Best Ways to Make a Movie About the Economy",
+                "date": "10/20/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205524407",
+                "methods": "Best of / Lists/Internet / Desktop Cinema",
+                "topics": "Political / Activist Filmmaking/Documentary/Comedy/American Cinema"
+        },
+        {
+                "id": "263",
+                "title": "How the Cabinet of Dr. Caligari Invented the Horror Movie",
+                "date": "10/27/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789040",
+                "methods": "Composition and Framing",
+                "topics": "German Cinema\n1910s Cinema/Silent Film/Auteurs/International Film/Mystery/Horror"
+        },
+        {
+                "id": "264",
+                "title": "Lynne Sachs' Yes Films and No Films",
+                "date": "11/4/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788899",
+                "methods": "",
+                "topics": "Directing\nWomen Filmmakers\nGender and Sexuality\nIndependent Filmmaking\nExperimental Cinema\n2010s Cinema\nDocumentary/American Cinema"
+        },
+        {
+                "id": "265",
+                "title": "Brilliant Moments from Films of Josephine Decker",
+                "date": "11/17/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789102",
+                "methods": "Composition and Framing\n\nDocumentary",
+                "topics": "Directing\nWomen Filmmakers\nGender and Sexuality\nIndependent Filmmaking\nExperimental Cinema\n2010s Cinema\nLow Budget"
+        },
+        {
+                "id": "266",
+                "title": "The Best First Feature Films of 2014",
+                "date": "11/24/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788929",
+                "methods": "Best of / Lists\nDocumentary",
+                "topics": "Directing"
+        },
+        {
+                "id": "267",
+                "title": "When Animals Look at Us: Denis Cote's Bestiaire",
+                "date": "11/25/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196789074",
+                "methods": "",
+                "topics": "Directing\nExperimental Cinema\n2010s Cinema\nDocumentary/Auteurs/International Film"
+        },
+        {
+                "id": "268",
+                "title": "A Spell to Ward off the Darkness: Three Utopias",
+                "date": "12/4/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788947",
+                "methods": "Personal video essay",
+                "topics": "Independent Filmmaking\nExperimental Cinema\n2010s Cinema\nDocumentary/Auteurs/International Film/Low Budget/American Cinema"
+        },
+        {
+                "id": "269",
+                "title": "Better than Boyhood? 10 Best Films of 2014",
+                "date": "12/12/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "196788777",
+                "methods": "Best of / Lists/Composition and Framing\n Best of Kevin B. Lee",
+                "topics": "Narrative and Story\n2010s Cinema\nEditing/International Film/Low Budget"
+        },
+        {
+                "id": "270",
+                "title": "L'il Quinquin Music Video: \"Cause I Knew\"",
+                "date": "12/17/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "205532499",
+                "methods": "",
+                "topics": "Music/French Cinema/Auteurs/European Cinema"
+        },
+        {
+                "id": "271",
+                "title": "What Makes a Video Essay Great?",
+                "date": "12/28/2014",
+                "year": "2014",
+                "outlet": "Fandor",
+                "vimeoId": "199577445",
+                "methods": "Internet / Desktop Cinema",
+                "topics": "Film Industry/International Film"
+        },
+        {
+                "id": "272",
+                "title": "Best Films of the Decade So Far",
+                "date": "1/8/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196788708",
+                "methods": "Best of / Lists",
+                "topics": ""
+        },
+        {
+                "id": "273",
+                "title": "Who Should win the 2015 Oscar for Best Supporting Actor",
+                "date": "1/21/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "117247495",
+                "methods": "",
+                "topics": "Academy Awards / Oscars\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "274",
+                "title": "Who Should win the 2015 Oscar for Best Supporting Actress",
+                "date": "1/23/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "117247858",
+                "methods": "",
+                "topics": "Academy Awards / Oscars\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "275",
+                "title": "Who Should win the 2015 Oscar for Best Actor",
+                "date": "1/28/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "117790267",
+                "methods": "",
+                "topics": "Academy Awards / Oscars\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "276",
+                "title": "Who Should win the 2015 Oscar for Best Actress",
+                "date": "1/29/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "117976816",
+                "methods": "",
+                "topics": "Academy Awards / Oscars\nGender and Sexuality\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "277",
+                "title": "Who Should win the 2015 Oscar for Best Director",
+                "date": "2/4/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "118550917",
+                "methods": "",
+                "topics": "Directing/Academy Awards / Oscars\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "278",
+                "title": "Who Should win the 2015 Oscar for Best Picture",
+                "date": "2/5/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "118691099",
+                "methods": "",
+                "topics": "Academy Awards / Oscars\nNarrative and Story\nAmerican Cinema/Hollywood"
+        },
+        {
+                "id": "279",
+                "title": "Who Should win the 2015 Oscar for Best Cinematography",
+                "date": "2/12/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "119459665",
+                "methods": "Composition and Framing\nDocumentary/ Scene Analysis",
+                "topics": "Academy Awards / Oscars/2010s Cinema\nHollywood"
+        },
+        {
+                "id": "280",
+                "title": "Breaking Down the Beatles in A Hard Day's Night",
+                "date": "2/28/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "120657280",
+                "methods": "Scene Analysis",
+                "topics": "Narrative and Story\nEditing/British Cinema/Music/Musicals/1960s Cinema"
+        },
+        {
+                "id": "281",
+                "title": "Seven Favorites from True/False 2015",
+                "date": "3/17/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762355",
+                "methods": "Best of / Lists",
+                "topics": "Film Festival\nDocumentary/International Film"
+        },
+        {
+                "id": "282",
+                "title": "Learning Farocki: A Live Desktop Response",
+                "date": "3/28/2015",
+                "year": "2015",
+                "outlet": "none",
+                "vimeoId": "123522474",
+                "methods": "Internet / Desktop Cinema/Personal video essay/Cinematography",
+                "topics": ""
+        },
+        {
+                "id": "283",
+                "title": "Comic-con for Film Studies: SCMS 2015",
+                "date": "4/4/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762667",
+                "methods": "",
+                "topics": "Film IndustryFilm Festival"
+        },
+        {
+                "id": "284",
+                "title": "Oliveira's Angelic Cinema",
+                "date": "4/8/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762628",
+                "methods": "Documentary",
+                "topics": "2010s Cinema\nAuteurs/International Film"
+        },
+        {
+                "id": "285",
+                "title": "Tarkovsky's Candles",
+                "date": "4/8/2015",
+                "year": "2015",
+                "outlet": "none",
+                "vimeoId": "124472901",
+                "methods": "Documentary/Scene Analysis",
+                "topics": "Editing/Russian and Soviet Cinema/Cinematography/1980's Cinema"
+        },
+        {
+                "id": "286",
+                "title": "Understanding China in Three People",
+                "date": "4/18/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762606",
+                "methods": "",
+                "topics": "Chinese Cinema\nDocumentary"
+        },
+        {
+                "id": "287",
+                "title": "Breaking Through Movies: Mark Rappaport",
+                "date": "4/25/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762561",
+                "methods": "Personal video essay",
+                "topics": "Independent Filmmaking\nExperimental Cinema\n2010s Cinema\nHistory Films/Documentary//French Cinema/Auteurs/International Film/Low Budget/American Cinema/Hollywood"
+        },
+        {
+                "id": "288",
+                "title": "Orson Welles at 100",
+                "date": "5/4/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762526",
+                "methods": "",
+                "topics": "Directing\nIndependent Filmmaking\n2010s Cinema\nJonathan Rosenbaum/Auteurs/International Film/American Cinema"
+        },
+        {
+                "id": "289",
+                "title": "Kevin B. Lee on What the Best Video Essays Do",
+                "date": "5/8/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "126673901",
+                "methods": "Personal video essay",
+                "topics": "Political / Activist Filmmaking/2010s Cinema\n/Low Budget"
+        },
+        {
+                "id": "290",
+                "title": "Nelson Carvajal on the Art of Piracy",
+                "date": "5/9/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "126674735",
+                "methods": "",
+                "topics": "Political / Activist Filmmaking/2010s Cinema\nLow Budget"
+        },
+        {
+                "id": "291",
+                "title": "Serena Bramble on Why Video Essays Matter",
+                "date": "5/10/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "126699950",
+                "methods": "",
+                "topics": "Political / Activist Filmmaking\nGender and Sexuality"
+        },
+        {
+                "id": "292",
+                "title": "Drew Morton on How Video Essays Work",
+                "date": "5/11/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "126699951",
+                "methods": "",
+                "topics": "Film Industry"
+        },
+        {
+                "id": "293",
+                "title": "Rohmer's Guessing Gazes",
+                "date": "5/14/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762699",
+                "methods": "Documentary/ Best of Kevin B. Lee\nScene Analysis",
+                "topics": "Composition and Framing\n/Directing\nNarrative and Story\nEditing//French Cinema/Auteurs/International Film/Cinematography/1980's Cinema"
+        },
+        {
+                "id": "294",
+                "title": "Xavier Dolan: Love Bursts",
+                "date": "5/19/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "130778067",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "295",
+                "title": "From China to Sundance",
+                "date": "5/20/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762309",
+                "methods": "",
+                "topics": "Film Industry/Political / Activist Filmmaking\nFilm Festival\nIndependent Filmmaking\nChinese Cinema\n2010s Cinema\nAsian Cinema/Documentary/Low Budget"
+        },
+        {
+                "id": "296",
+                "title": "Jodorowsky's Unholy Bodies",
+                "date": "5/20/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762333",
+                "methods": "Composition and Framing\nDocumentary",
+                "topics": "Directing\nGender and Sexuality\nAuteurs/South American Cinema\n1980's Cinema"
+        },
+        {
+                "id": "297",
+                "title": "How to Direct a Dinner Scene",
+                "date": "5/29/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762284",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Directing\nIndependent Filmmaking\n2010s Cinema\nEditing/Auteurs/Cinematography/Low Budget"
+        },
+        {
+                "id": "298",
+                "title": "How to Film a Real Relationship",
+                "date": "6/5/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "205949957",
+                "methods": "Multi-screen Studies/Composition and Framing\nDocumentary/ Scene Analysis",
+                "topics": "Screenwriting and Dialogue/Directing\nGender and Sexuality\nEditing/Acting / Performance/Documentary/Cinematography/Low Budget"
+        },
+        {
+                "id": "299",
+                "title": "Into the Void: Films by Rick Alverson",
+                "date": "6/12/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "130397783",
+                "methods": "Documentary",
+                "topics": "Directing\nIndependent Filmmaking\nAuteurs/Low Budget/American Cinema"
+        },
+        {
+                "id": "300",
+                "title": "Looking at Jazz with Ornette Coleman",
+                "date": "6/30/3015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762214",
+                "methods": "Documentary",
+                "topics": "Independent Filmmaking\nExperimental Cinema\n2010s Cinema\nEditing/Music/Documentary/Musicals/1980's Cinema"
+        },
+        {
+                "id": "301",
+                "title": "Hoop Dreams",
+                "date": "7/2/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762171",
+                "methods": "Documentary",
+                "topics": "Race and Diveristy/Narrative and Story\nIndependent Filmmaking\nEditing/Documentary/1990s Cinema/American Cinema"
+        },
+        {
+                "id": "302",
+                "title": "How to Film Work: The Unstable Object",
+                "date": "7/10/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762134",
+                "methods": "Composition and Framing",
+                "topics": "Directing/Independent Filmmaking\nExperimental Cinema\n2010s Cinema\nDocumentary/Cinematography/American Cinema"
+        },
+        {
+                "id": "303",
+                "title": "Filmmaking While Falling in Love",
+                "date": "7/17/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762112",
+                "methods": "",
+                "topics": "Documentary/1990s Cinema/Cinematography/Low Budget"
+        },
+        {
+                "id": "304",
+                "title": "83 Ways to Film a Road Movie",
+                "date": "7/24/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762086",
+                "methods": "Best of Kevin B. Lee",
+                "topics": "Directing\nInternational Film/South American Cinema\nCinematography"
+        },
+        {
+                "id": "305",
+                "title": "Multiple Must Sees at Melbourne International Film Festival",
+                "date": "8/6/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761995",
+                "methods": "",
+                "topics": "International Film"
+        },
+        {
+                "id": "306",
+                "title": "Tragic Timings of Denis Villeneuve",
+                "date": "8/9/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196762019",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Directing\nNarrative and Story\n2010s Cinema\nEditing/Auteurs"
+        },
+        {
+                "id": "307",
+                "title": "Double Insomnia",
+                "date": "8/28/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761961",
+                "methods": "Composition and Framing\n Best of Kevin B. Lee\nScene Analysis",
+                "topics": "Directing\nEditing/Action Filmmaking/International Film/1990s Cinema/Crime/Cinematography/American Cinema"
+        },
+        {
+                "id": "308",
+                "title": "Hightest Wavelengths at #TIFF",
+                "date": "9/8/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761937",
+                "methods": "Documentary",
+                "topics": "Independent Filmmaking\nExperimental Cinema\nInternational Film"
+        },
+        {
+                "id": "309",
+                "title": "When Porn Goes Deep: Love Rites",
+                "date": "9/14/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761921",
+                "methods": "",
+                "topics": "Directing\nGender and Sexuality\nAuteurs/International Film/Mystery/1980's Cinema/Low Budget"
+        },
+        {
+                "id": "310",
+                "title": "One Museum, Two Movies",
+                "date": "9/23/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761900",
+                "methods": "",
+                "topics": "2010s Cinema\nDocumentary/International Film/Low Budget"
+        },
+        {
+                "id": "311",
+                "title": "Cassavetes' Spaces of Seduction",
+                "date": "9/26/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761859",
+                "methods": "Composition and Framing\nDocumentary/ Scene Analysis",
+                "topics": "Screenwriting and Dialogue/Directing\nGender and Sexuality\nIndependent Filmmaking\nEditing/Auteurs/1960s Cinema/Cinematography/Low Budget"
+        },
+        {
+                "id": "312",
+                "title": "The Exiles, David Lynch Style",
+                "date": "9/29/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761828",
+                "methods": "",
+                "topics": "Race and Diveristy/Independent Filmmaking\n1960s Cinema/Low Budget/American Cinema"
+        },
+        {
+                "id": "313",
+                "title": "30 Rock Bands in 30 Years",
+                "date": "10/2/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761717",
+                "methods": "",
+                "topics": "Independent Filmmaking\nMusic/Documentary/Low Budget/American Cinema"
+        },
+        {
+                "id": "314",
+                "title": "Double Dragon Tattoos",
+                "date": "10/9/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "205948041",
+                "methods": "Composition and Framing\nScene Analysis",
+                "topics": "Screenwriting and Dialogue/Gender and Sexuality\nEditing/Acting / Performance/Auteurs/2000's Cinema/European Cinema/ Cinematography/American Cinema/Hollywood"
+        },
+        {
+                "id": "315",
+                "title": "33 Jane Bs by Agnes V",
+                "date": "10/10/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "205946926",
+                "methods": "Composition and Framing",
+                "topics": "Women Filmmakers\nGender and Sexuality\nActing / Performance/Music//French Cinema/Auteurs/European Cinema"
+        },
+        {
+                "id": "316",
+                "title": "Beyond Audience: Alverson and Solver",
+                "date": "10/22/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "205944160",
+                "methods": "Documentary",
+                "topics": "Film Festival\nLow Budget/American Cinema"
+        },
+        {
+                "id": "317",
+                "title": "Kiyoshi Kurosawa's Cinema of Penance",
+                "date": "10/30/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "205942418",
+                "methods": "",
+                "topics": "Japanese Cinema/Asian Cinema/ Mystery/ Cinematography"
+        },
+        {
+                "id": "318",
+                "title": "Kartemquin Films and the Art of Documentary",
+                "date": "11/10/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761605",
+                "methods": "Documentary",
+                "topics": "Political / Activist Filmmaking/Directing\n/Race and Diveristy\nIndependent Filmmaking\nEditing /Documentary/Auteurs/Low Budget/American Cinema"
+        },
+        {
+                "id": "319",
+                "title": "What Is Lynchian?",
+                "date": "12/10/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761519",
+                "methods": "Best of Kevin B. Lee",
+                "topics": "Mystery/American Cinema"
+        },
+        {
+                "id": "320",
+                "title": "Why The Pearl Button Is One of 2015's Best Films",
+                "date": "12/13/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761395",
+                "methods": "",
+                "topics": "Directing\n2010s Cinema\nDocumentary/Auteurs/South American Cinema"
+        },
+        {
+                "id": "321",
+                "title": "The Tarantino Death Toll",
+                "date": "12/16/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761254",
+                "methods": "Composition and Framing\n Best of Kevin B. Lee",
+                "topics": "Directing\n2010s Cinema\nAction Filmmaking/Auteurs/1990s Cinema/American Cinema/Horror"
+        },
+        {
+                "id": "322",
+                "title": "15 Favorite Films for 2015",
+                "date": "12/18/2015",
+                "year": "2015",
+                "outlet": "Fandor",
+                "vimeoId": "196761181",
+                "methods": "Personal video essay",
+                "topics": "2010s Cinema\nInternational Film"
+        },
+        {
+                "id": "323",
+                "title": "Right Now Then Wrong",
+                "date": "1/25/2016",
+                "year": "2016",
+                "outlet": "International Film Festival Rotterdam",
+                "vimeoId": "156638272",
+                "methods": "Multi-screen Studies/Internet / Desktop Cinema/Composition and Framing\n\n Best of Kevin B. Lee/ Personal video essay\nScene Analysis",
+                "topics": "Screenwriting and Dialogue/Art\n/Directing\nNarrative and Story\nExperimental Cinema\n2010s Cinema\nAsian Cinema/Auteurs/International Film/Low Budget"
+        },
+        {
+                "id": "324",
+                "title": "Who Deserves the 2016 Oscar for Best Actor?",
+                "date": "1/19/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203028317",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Acting / Performance/Hollywood"
+        },
+        {
+                "id": "325",
+                "title": "Who Deserves the 2016 Oscar for Best Actress?",
+                "date": "1/20/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203027202",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Acting / Performance/Hollywood"
+        },
+        {
+                "id": "326",
+                "title": "Who Deserves the 2016 Oscar for Best Supporting Actor?",
+                "date": "1/26/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203025569",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Acting / Performance/Hollywood"
+        },
+        {
+                "id": "327",
+                "title": "Who Deserves the 2016 Oscar for Best Supporting Actress?",
+                "date": "1/28/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203024031",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Acting / Performance/Hollywood"
+        },
+        {
+                "id": "328",
+                "title": "Who Deserves the 2016 Oscar for Best Cinematography?",
+                "date": "2/3/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203022878",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Cinematography/Hollywood"
+        },
+        {
+                "id": "329",
+                "title": "Who Deserves the 2016 Oscar for Best Director?",
+                "date": "2/5/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203021580",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Hollywood"
+        },
+        {
+                "id": "330",
+                "title": "Who Deserves the 2016 Oscar for Best Picture?",
+                "date": "2/8/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203019956",
+                "methods": "",
+                "topics": "Academy Awards / Oscars/Editing/Hollywood"
+        },
+        {
+                "id": "331",
+                "title": "#OscarsSoWhite: The Best Performances of Color",
+                "date": "2/12/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "203018759",
+                "methods": "",
+                "topics": "Race and Diveristy/Academy Awards / Oscars\n\nActing / Performance(American Cinema"
+        },
+        {
+                "id": "332",
+                "title": "The Best of Berlinale 2016",
+                "date": "2/22/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206079442",
+                "methods": "Best of /",
+                "topics": "Film Festival\n2010s Cinema\nMusic"
+        },
+        {
+                "id": "333",
+                "title": "In Search of a Sex Symbol",
+                "date": "3/18/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206074152",
+                "methods": "Personal video essay",
+                "topics": "Gender and Sexuality\nIndependent Filmmaking\nExperimental Cinema\n1950s Cinema\nActing / Performance/History Films/Documentary/ Low Budget/American Cinema"
+        },
+        {
+                "id": "334",
+                "title": "Inside the Rooms of No Home Movie",
+                "date": "4/1/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206070143",
+                "methods": "Compilation/Supercuts/Documentary",
+                "topics": "2010s Cinema\nDocumentary//French Cinema/Auteurs/International Film/European Cinema(Cinematography/ Low Budget"
+        },
+        {
+                "id": "335",
+                "title": "What are the Best Films from Cannes This Decade",
+                "date": "5/13/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206076135",
+                "methods": "Best of / Lists",
+                "topics": "Film Festival\nInternational Film"
+        },
+        {
+                "id": "336",
+                "title": "Turning Apes Into Humans",
+                "date": "5/27/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206077232",
+                "methods": "",
+                "topics": "Documentary/Auteurs/International Film"
+        },
+        {
+                "id": "337",
+                "title": "Switching Sexes Past and Future",
+                "date": "6/3/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206078597",
+                "methods": "Facebook format video essay",
+                "topics": "Gender and Sexuality\nSilent Film/1920s Cinema/Comedy/American Cinema"
+        },
+        {
+                "id": "338",
+                "title": "Under a Spell of Acting",
+                "date": "6/10/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206081395",
+                "methods": "Scene Analysis",
+                "topics": "Narrative and Story\nActing / Performance//French Cinema/1970s Cinema/Auteurs/International Film/European Cinema"
+        },
+        {
+                "id": "339",
+                "title": "The Virgin Monologues of Sarah Jacobson",
+                "date": "6/17/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206084137",
+                "methods": "Compilations/Supercuts",
+                "topics": "Women Filmmakers\nGender and Sexuality\nIndependent Filmmaking\n1990s Cinema/ Low Budget/American Cinema"
+        },
+        {
+                "id": "340",
+                "title": "Kiarostami - Anti Supercut Artist",
+                "date": "7/8/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "200146341",
+                "methods": "Compilations/Supercuts/ Best of Kevin B. Lee",
+                "topics": "Editing/Asian Cinema/Auteurs/International Film"
+        },
+        {
+                "id": "341",
+                "title": "The Original Ghostbusters Is Pretty Sexist",
+                "date": "7/13/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206085936",
+                "methods": "Facebook format video essay",
+                "topics": "Acting / Performance/Comedy/1980's Cinema/American Cinema/Hollywood"
+        },
+        {
+                "id": "342",
+                "title": "How Jason Bourne Changed Film Fights",
+                "date": "7/27/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206089121",
+                "methods": "Facebook format video essay/ Best of Kevin B. Lee\nScene Analysis",
+                "topics": "Editing/Action Filmmaking/Action Filmmaking/2000's Cinema"
+        },
+        {
+                "id": "343",
+                "title": "Which Famous Directors Made These Commercials",
+                "date": "7/28/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206091128",
+                "methods": "Facebook format video essay",
+                "topics": "Film Industry/Television/Auteurs"
+        },
+        {
+                "id": "344",
+                "title": "How Margot Robbie Went from Sex Symbol to Superstar",
+                "date": "8/2/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206089839",
+                "methods": "",
+                "topics": "Gender and Sexuality\nActing / Performance/Hollywood"
+        },
+        {
+                "id": "345",
+                "title": "The 10 Best Fake Movie Sports",
+                "date": "8/8/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206094059",
+                "methods": "Best of / Lists",
+                "topics": "Action Filmmaking/Action Filmmaking/American Cinema"
+        },
+        {
+                "id": "346",
+                "title": "The World of Alex Ross Perry",
+                "date": "8/23/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206092054",
+                "methods": "Facebook format video essay",
+                "topics": "Independent Filmmaking\nAuteurs/Comedy/ Low Budget"
+        },
+        {
+                "id": "347",
+                "title": "Emoji-ing the Century's Best Films",
+                "date": "8/29/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206091838",
+                "methods": "Facebook format video essay/Best of / Lists\n/Internet / Desktop Cinema",
+                "topics": "2010s Cinema\nInternational Film/2000's Cinema"
+        },
+        {
+                "id": "348",
+                "title": "The 10 Best Films from TIFF This Decade",
+                "date": "9/6/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206091656",
+                "methods": "Facebook format video essay/Best of / Lists\nFilm Festival",
+                "topics": "2010s CinemaI nternational Film/Hollywood"
+        },
+        {
+                "id": "349",
+                "title": "Who Directed These Famous Music Videos",
+                "date": "9/13/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206092584",
+                "methods": "Facebook format video essay",
+                "topics": "Film Industry/Music"
+        },
+        {
+                "id": "350",
+                "title": "Oliver Stone on How to Make History",
+                "date": "9/15/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206092362",
+                "methods": "Facebook format video essay/Political / Activist Filmmaking\nHistory Films",
+                "topics": "Auteurs"
+        },
+        {
+                "id": "351",
+                "title": "Sophia Loren Italian Style",
+                "date": "9/20/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206092771",
+                "methods": "Facebook format video essay",
+                "topics": "Gender and Sexuality\nActing / Performance/International Film/European Cinema/Italian Cinema/1960s Cinema/Hollywood"
+        },
+        {
+                "id": "352",
+                "title": "Hallelujah Is Ruined",
+                "date": "9/21/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206092964",
+                "methods": "Compilations/Supercuts",
+                "topics": "2010s Cinema\nMusic/Television/2000's Cinema/Comedy"
+        },
+        {
+                "id": "353",
+                "title": "The Wahlberg Touch",
+                "date": "9/26/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206098191",
+                "methods": "Facebook format video essay",
+                "topics": "Gender and Sexuality\n2010s Cinema\nActing / Performance"
+        },
+        {
+                "id": "354",
+                "title": "Why Is Emily Blunt Better in Support",
+                "date": "10/4/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206093265",
+                "methods": "Facebook format video essay",
+                "topics": "2010s Cinema\nActing / Performance/2000's Cinema"
+        },
+        {
+                "id": "355",
+                "title": "2016 The Year of Kristin Stewart",
+                "date": "10/11/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206093479",
+                "methods": "Facebook format video essay",
+                "topics": "Acting / Performance"
+        },
+        {
+                "id": "356",
+                "title": "The Decade's Best Films Based on Novels",
+                "date": "10/20/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206093759",
+                "methods": "Facebook format video essay/Best of / Lists",
+                "topics": "Narrative and Story"
+        },
+        {
+                "id": "357",
+                "title": "The Voices of Benedict Cumberbatch",
+                "date": "10/31/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206094412",
+                "methods": "Facebook format video essay",
+                "topics": "2010s Cinema\nActing / Performance"
+        },
+        {
+                "id": "358",
+                "title": "The Three Stages of Amy Adams",
+                "date": "11/8/2016",
+                "year": "2016",
+                "outlet": "Fandor",
+                "vimeoId": "206094845",
+                "methods": "Facebook format video essay/Personal video essay",
+                "topics": "Gender and Sexuality\n2010s Cinema\nActing / Performance/2000's Cinema/Hollywood"
+        },
+        {
+                "id": "359",
+                "title": "Right Now Then Wrong",
+                "date": "2016",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "156638272",
+                "methods": "",
+                "topics": ""
+        },
+        {
+                "id": "360",
+                "title": "#movieofmylife",
+                "date": "2017",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "225836213",
+                "methods": "",
+                "topics": "nal video essay / Social Media / Autobiography /"
+        },
+        {
+                "id": "361",
+                "title": "Reading // Binging // Benning",
+                "date": "2018",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "252840859",
+                "methods": "",
+                "topics": "uteurs / Experimental Cinema"
+        },
+        {
+                "id": "362",
+                "title": "Re-enacting the Future",
+                "date": "2019",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "309902800",
+                "methods": "",
+                "topics": "/ Narrative and Story / Experimental"
+        },
+        {
+                "id": "364",
+                "title": "Harun Farocki: The Counter-Image�",
+                "date": "2019",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "377058374",
+                "methods": "",
+                "topics": "Auteurs / Documentary / Political / Activist Filmmaking /"
+        },
+        {
+                "id": "365",
+                "title": "Harun Farocki: Presented",
+                "date": "2019",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "377057826",
+                "methods": "",
+                "topics": "Auteurs / Documentary / Political / Activist Filmmaking /"
+        },
+        {
+                "id": "366",
+                "title": "Harun Farocki: Lexicon",
+                "date": "2020",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "377058082",
+                "methods": "",
+                "topics": "Auteurs / Documentary / Political / Activist Filmmaking /"
+        },
+        {
+                "id": "367",
+                "title": "To The Lighthouse (Dafoe vs Pattinson)",
+                "date": "2020",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "384782576",
+                "methods": "",
+                "topics": "Acting / Performance / 2020s Cinema / Comparison / Scene Analysis / The Lighthouse"
+        },
+        {
+                "id": "368",
+                "title": "Bottled Songs 1: The Observer",
+                "date": "2020",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "289284676",
+                "methods": "",
+                "topics": "Personal video essay / Autobiography / Series / Desktop Cinema / Internet"
+        },
+        {
+                "id": "369",
+                "title": "Bottled Songs 2: Looking Into the Flames",
+                "date": "2020",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "289284676",
+                "methods": "",
+                "topics": "Personal video essay / Autobiography / Series / Desktop Cinema / Internet"
+        },
+        {
+                "id": "370",
+                "title": "Bottled Songs 3: My Crush Was A Superstar",
+                "date": "2020",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "289284676",
+                "methods": "",
+                "topics": "Personal video essay / Autobiography / Series / Desktop Cinema / Internet"
+        },
+        {
+                "id": "371",
+                "title": "Bottled Songs 4: The Spokesman",
+                "date": "2020",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "289284676",
+                "methods": "",
+                "topics": "Personal video essay / Autobiography / Series / Desktop Cinema / Internet"
+        },
+        {
+                "id": "372",
+                "title": "Once upon a screen; Explosive Paradox",
+                "date": "2020",
+                "year": "",
+                "outlet": "",
+                "vimeoId": "419797302",
+                "methods": "",
+                "topics": "ilm Theory / Violence / Montage / Narrative and Story"
+        },
+        {
+                "id": "373",
+                "title": "Our focus",
+                "date": "2021",
+                "year": "2021",
+                "outlet": "",
+                "vimeoId": "500841275",
+                "methods": "",
+                "topics": "Cinematography / Visual Analysis"
+        },
+        {
+                "id": "374",
+                "title": "Order of time and motion",
+                "date": "2021",
+                "year": "2021",
+                "outlet": "MUBI",
+                "vimeoId": "",
+                "mubiUrl": "https://mubi.com/en/notebook/posts/video-essay-orders-of-time-and-motion-the-shots-of-satantango",
+                "methods": "",
+                "topics": "Slow Cinema / Hungarian Cinema / European Cinema / Satantango"
+        },
+        {
+                "id": "375",
+                "title": "Afterlives (Trailer)",
+                "date": "2025",
+                "year": "2025",
+                "outlet": "",
+                "vimeoId": "",
+                "youtubeId": "sNa-RAoZqBY",
+                "methods": "Documentary / Desktop Cinema",
+                "topics": "Contemporary Cinema / 2020s Cinema / Documentary / Desktop Cinema / Memory"
+        }
+        ];
+
+        // State
+        let allEssays = [];
+        let displayedEssays = [];
+        let watchedIds = new Set(JSON.parse(localStorage.getItem('watchedVideos') || '[]'));
+        let selectedYear = null;
+        let selectedTopics = new Set();
+        let searchQuery = '';
+        let currentEssay = null;
+
+        function init() {
+            allEssays = ESSAYS.filter(e => (e.vimeoId || e.youtubeId) && e.title);
+            displayedEssays = [...allEssays];
+            
+            buildTimeline();
+            buildTopicsRow();
+            buildTopicList();
+            updateStats();
+            renderVideos();
+            setupEvents();
+        }
+
+        function getTopics(essay) {
+            if (!essay.topics) return [];
+            return essay.topics
+                .split(/[\/\n,]/)
+                .map(t => t.trim())
+                .filter(t => t && t.length > 1);
+        }
+
+        function getYear(essay) {
+            if (essay.year) return essay.year;
+            if (essay.date) {
+                const match = essay.date.match(/\d{4}/);
+                return match ? match[0] : null;
+            }
+            return null;
+        }
+
+        function buildTimeline() {
+            const track = document.getElementById('timelineTrack');
+            const yearCounts = {};
+            
+            allEssays.forEach(essay => {
+                const year = getYear(essay);
+                if (year) yearCounts[year] = (yearCounts[year] || 0) + 1;
+            });
+
+            const years = Object.keys(yearCounts).sort();
+            
+            track.innerHTML = years.map(year => `
+                <div class="year-item" data-year="${year}">
+                    ${year}<span class="count">${yearCounts[year]}</span>
+                </div>
+            `).join('');
+        }
+
+        function buildTopicsRow() {
+            const track = document.getElementById('topicsTrack');
+            const counts = {};
+
+            allEssays.forEach(essay => {
+                getTopics(essay).forEach(topic => {
+                    counts[topic] = (counts[topic] || 0) + 1;
+                });
+            });
+
+            // Get top 15 topics for the row
+            const topTopics = Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 15);
+
+            track.innerHTML = topTopics.map(([topic, count]) => `
+                <div class="topic-item" data-topic="${escapeHtml(topic)}">
+                    ${topic}<span class="num">${count}</span>
+                </div>
+            `).join('');
+        }
+
+        function buildTopicList() {
+            const list = document.getElementById('topicList');
+            const counts = {};
+
+            allEssays.forEach(essay => {
+                getTopics(essay).forEach(topic => {
+                    counts[topic] = (counts[topic] || 0) + 1;
+                });
+            });
+
+            const sorted = Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 60);
+
+            list.innerHTML = sorted.map(([topic, count]) => `
+                <button class="topic-btn" data-topic="${escapeHtml(topic)}">
+                    ${topic}<span class="num">${count}</span>
+                </button>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalCount').textContent = allEssays.length;
+            document.getElementById('watchedCount').textContent = watchedIds.size;
+            
+            const pct = allEssays.length > 0 ? (watchedIds.size / allEssays.length) * 100 : 0;
+            document.getElementById('progressFill').style.width = `${pct}%`;
+        }
+
+        function updateFilters() {
+            const bar = document.getElementById('filtersBar');
+            const tags = document.getElementById('filterTags');
+            const hasFilters = selectedYear || selectedTopics.size > 0 || searchQuery;
+            
+            if (!hasFilters) {
+                bar.style.display = 'none';
+                return;
+            }
+
+            bar.style.display = 'flex';
+            let html = '';
+
+            if (selectedYear) {
+                html += `<span class="filter-tag" data-type="year">${selectedYear} <span class="x">×</span></span>`;
+            }
+            selectedTopics.forEach(topic => {
+                html += `<span class="filter-tag" data-type="topic" data-value="${escapeHtml(topic)}">${topic} <span class="x">×</span></span>`;
+            });
+            if (searchQuery) {
+                html += `<span class="filter-tag" data-type="search">"${searchQuery}" <span class="x">×</span></span>`;
+            }
+
+            tags.innerHTML = html;
+        }
+
+        function filterEssays() {
+            displayedEssays = allEssays.filter(essay => {
+                if (selectedYear && getYear(essay) !== selectedYear) return false;
+                
+                if (selectedTopics.size > 0) {
+                    const topics = getTopics(essay);
+                    if (![...selectedTopics].some(t => topics.includes(t))) return false;
+                }
+                
+                if (searchQuery) {
+                    const q = searchQuery.toLowerCase();
+                    const inTitle = essay.title.toLowerCase().includes(q);
+                    const inTopics = essay.topics && essay.topics.toLowerCase().includes(q);
+                    const inOutlet = essay.outlet && essay.outlet.toLowerCase().includes(q);
+                    if (!inTitle && !inTopics && !inOutlet) return false;
+                }
+                
+                return true;
+            });
+
+            updateFilters();
+            renderVideos();
+        }
+
+        function getVideoEmbed(essay, autoplay = false) {
+            if (essay.youtubeId) {
+                const params = autoplay ? '?autoplay=1&mute=1' : '';
+                return {
+                    thumb: `https://img.youtube.com/vi/${essay.youtubeId}/hqdefault.jpg`,
+                    iframe: `https://www.youtube.com/embed/${essay.youtubeId}${params}`
+                };
+            } else if (essay.vimeoId) {
+                const params = autoplay ? '?title=0&byline=0&portrait=0&muted=1&autopause=0&background=1' : '?title=0&byline=0&portrait=0';
+                return {
+                    thumb: `https://vumbnail.com/${essay.vimeoId}.jpg`,
+                    iframe: `https://player.vimeo.com/video/${essay.vimeoId}${params}`
+                };
+            }
+            return { thumb: '', iframe: '' };
+        }
+
+        function renderVideos() {
+            const grid = document.getElementById('videosGrid');
+
+            if (displayedEssays.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No videos found</h3>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = displayedEssays.map((essay, i) => {
+                const topics = getTopics(essay).slice(0, 3);
+                const year = getYear(essay);
+                const watched = watchedIds.has(essay.id);
+                const delay = Math.min(i * 0.04, 0.4);
+                const video = getVideoEmbed(essay, true);
+
+                return `
+                    <div class="video-card ${watched ? 'watched' : ''}" data-id="${essay.id}" style="animation-delay: ${delay}s">
+                        <div class="video-thumbnail">
+                            <img src="${video.thumb}" 
+                                 alt="${escapeHtml(essay.title)}"
+                                 loading="lazy"
+                                 onerror="this.style.display='none'">
+                            <iframe src="${video.iframe}" 
+                                    frameborder="0" 
+                                    allow="autoplay"
+                                    loading="lazy"></iframe>
+                            <div class="video-overlay">
+                                <div class="play-icon"></div>
+                            </div>
+                            <span class="video-year">${year || '—'}</span>
+                            <span class="watched-mark"></span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">${essay.title}</h3>
+                            <p class="video-meta">${essay.outlet || ''}</p>
+                            <div class="video-topics">
+                                ${topics.map(t => `<span class="topic-tag" data-topic="${escapeHtml(t)}">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showRandom() {
+            const idx = Math.floor(Math.random() * allEssays.length);
+            currentEssay = allEssays[idx];
+            const video = getVideoEmbed(currentEssay, false);
+            
+            document.getElementById('modalVideo').innerHTML = `
+                <iframe src="${video.iframe}" 
+                        frameborder="0" 
+                        allow="autoplay; fullscreen; picture-in-picture" 
+                        allowfullscreen></iframe>
+            `;
+            document.getElementById('modalTitle').textContent = currentEssay.title;
+            document.getElementById('modalYear').textContent = getYear(currentEssay) || '';
+            document.getElementById('modalOutlet').textContent = currentEssay.outlet || '';
+            
+            const btn = document.getElementById('markWatched');
+            btn.textContent = watchedIds.has(currentEssay.id) ? 'Watched ✓' : 'Mark Watched';
+            btn.disabled = watchedIds.has(currentEssay.id);
+            
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.getElementById('modalVideo').innerHTML = '';
+        }
+
+        function markWatched(id) {
+            watchedIds.add(id);
+            localStorage.setItem('watchedVideos', JSON.stringify([...watchedIds]));
+            updateStats();
+            
+            const card = document.querySelector(`.video-card[data-id="${id}"]`);
+            if (card) card.classList.add('watched');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function setupEvents() {
+            // Search
+            document.getElementById('searchInput').addEventListener('input', e => {
+                searchQuery = e.target.value;
+                filterEssays();
+            });
+
+            // Discover
+            document.getElementById('discoverBtn').addEventListener('click', showRandom);
+
+            // Timeline
+            document.getElementById('timelineTrack').addEventListener('click', e => {
+                const item = e.target.closest('.year-item');
+                if (item) {
+                    const year = item.dataset.year;
+                    document.querySelectorAll('.year-item').forEach(el => el.classList.remove('active'));
+                    
+                    if (selectedYear === year) {
+                        selectedYear = null;
+                    } else {
+                        selectedYear = year;
+                        item.classList.add('active');
+                    }
+                    filterEssays();
+                }
+            });
+
+            document.getElementById('clearYear').addEventListener('click', () => {
+                selectedYear = null;
+                document.querySelectorAll('.year-item').forEach(el => el.classList.remove('active'));
+                filterEssays();
+            });
+
+            // Topics row
+            document.getElementById('topicsTrack').addEventListener('click', e => {
+                const item = e.target.closest('.topic-item');
+                if (item) {
+                    const topic = item.dataset.topic;
+                    
+                    if (selectedTopics.has(topic)) {
+                        selectedTopics.delete(topic);
+                        item.classList.remove('active');
+                        // Also update sidebar
+                        document.querySelector(`.topic-btn[data-topic="${topic}"]`)?.classList.remove('active');
+                    } else {
+                        selectedTopics.add(topic);
+                        item.classList.add('active');
+                        // Also update sidebar
+                        document.querySelector(`.topic-btn[data-topic="${topic}"]`)?.classList.add('active');
+                    }
+                    filterEssays();
+                }
+            });
+
+            // Show all topics (open sidebar)
+            document.getElementById('showAllTopics').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.add('open');
+            });
+
+            // Filter tags
+            document.getElementById('filterTags').addEventListener('click', e => {
+                const tag = e.target.closest('.filter-tag');
+                if (tag) {
+                    const type = tag.dataset.type;
+                    if (type === 'year') {
+                        selectedYear = null;
+                        document.querySelectorAll('.year-item').forEach(el => el.classList.remove('active'));
+                    } else if (type === 'topic') {
+                        selectedTopics.delete(tag.dataset.value);
+                        document.querySelector(`.topic-btn[data-topic="${tag.dataset.value}"]`)?.classList.remove('active');
+                        document.querySelector(`.topic-item[data-topic="${tag.dataset.value}"]`)?.classList.remove('active');
+                    } else if (type === 'search') {
+                        searchQuery = '';
+                        document.getElementById('searchInput').value = '';
+                    }
+                    filterEssays();
+                }
+            });
+
+            document.getElementById('clearAll').addEventListener('click', () => {
+                selectedYear = null;
+                selectedTopics.clear();
+                searchQuery = '';
+                document.getElementById('searchInput').value = '';
+                document.querySelectorAll('.year-item').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.topic-btn').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.topic-item').forEach(el => el.classList.remove('active'));
+                filterEssays();
+            });
+
+            // Video cards
+            document.getElementById('videosGrid').addEventListener('click', e => {
+                const tag = e.target.closest('.topic-tag');
+                if (tag) {
+                    const topic = tag.dataset.topic;
+                    selectedTopics.add(topic);
+                    document.querySelector(`.topic-btn[data-topic="${topic}"]`)?.classList.add('active');
+                    filterEssays();
+                    return;
+                }
+
+                const thumb = e.target.closest('.video-thumbnail');
+                if (thumb) {
+                    const card = thumb.closest('.video-card');
+                    markWatched(card.dataset.id);
+                }
+            });
+
+            // Topic sidebar
+            document.getElementById('topicList').addEventListener('click', e => {
+                const btn = e.target.closest('.topic-btn');
+                if (btn) {
+                    const topic = btn.dataset.topic;
+                    if (selectedTopics.has(topic)) {
+                        selectedTopics.delete(topic);
+                        btn.classList.remove('active');
+                        // Also update row
+                        document.querySelector(`.topic-item[data-topic="${topic}"]`)?.classList.remove('active');
+                    } else {
+                        selectedTopics.add(topic);
+                        btn.classList.add('active');
+                        // Also update row
+                        document.querySelector(`.topic-item[data-topic="${topic}"]`)?.classList.add('active');
+                    }
+                    filterEssays();
+                }
+            });
+
+            document.getElementById('toggleSidebar').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+
+            document.getElementById('closeSidebar').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.remove('open');
+            });
+
+            // Modal
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('modal').addEventListener('click', e => {
+                if (e.target === e.currentTarget) closeModal();
+            });
+
+            document.getElementById('nextRandom').addEventListener('click', showRandom);
+
+            document.getElementById('markWatched').addEventListener('click', () => {
+                if (currentEssay) {
+                    markWatched(currentEssay.id);
+                    document.getElementById('markWatched').textContent = 'Watched ✓';
+                    document.getElementById('markWatched').disabled = true;
+                }
+            });
+
+            // Keyboard
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    document.getElementById('sidebar').classList.remove('open');
+                }
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
